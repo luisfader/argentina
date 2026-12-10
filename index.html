@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recetas de cocina argentina</title>
+<meta name="claude:search" content="Recetario de cocina argentina en cuatro idiomas: español rioplatense, ruso, italiano e inglés. Instrucciones paso a paso con cantidades y temperaturas para milanesas, papas fritas, puré, pastel de papa, canelones, tallarines con tuco y empanadas. Se elige el idioma y la receta, y se pueden tildar los ingredientes. Estilo celeste y blanco con un sol dorado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: cálido, casero, preciso como la libreta de recetas de la abuela
+   IDEA: el recetario familiar argentino, con fileteado y bandera
+   PICTURE: un sol de mayo dorado sobre franja celeste, con el plato de cada receta
+   COLOUR and TYPE: celeste #75aadb dominante, blanco, oro #f6b40e de acento; Alfa Slab One + Nunito Sans
+   LAYOUT: cabecera celeste con idiomas y recetas; ficha con ingredientes al costado y pasos numerados */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a26);--ink:light-dark(#12263a,#e8f1fa);--cel:light-dark(#75aadb,#2c5d8c);--cel2:light-dark(#e6f1fb,#16283a);--gold:#f6b40e;--sun:#8a5a00;--mut:light-dark(#4a5f73,#a9bccf);--line:light-dark(#cfe0f0,#24405c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--cel);color:#fff;position:relative;overflow:hidden}
+:root header{color:light-dark(#0d2236,#fff)}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px}
+.brand{font-weight:800;font-size:15px;letter-spacing:.02em}
+.langs{display:flex;gap:6px;flex-wrap:wrap}
+.langs button{min-height:44px;padding:0 14px;border-radius:22px;border:2px solid currentColor;background:transparent;font-weight:800;font-size:15px}
+.langs button[aria-pressed=true]{background:#fff;color:#12263a;border-color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:center;padding-block:clamp(20px,4vw,48px)}
+.hero h1{font-size:clamp(34px,6vw,56px)}
+.hero p{font-size:18px;max-width:34em;margin:14px 0 0}
+.sunbox{position:relative;aspect-ratio:1/1;max-height:340px;justify-self:center;width:100%}
+.sunbox svg{width:100%;height:100%}
+.rays{transform-origin:150px 150px;animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.stripe{height:14px;background:linear-gradient(#fff,#fff) 0 0/100% 100%}
+@media(max-width:700px){.hero{grid-template-columns:1fr}.sunbox{max-height:220px;order:-1}}
+nav.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .scroll{display:flex;gap:8px;padding:10px max(5vw,16px);max-width:1240px;margin:0 auto;scroll-snap-type:x proximity}
+nav button{flex:none;min-height:44px;padding:0 16px;border-radius:12px;border:2px solid var(--line);background:var(--cel2);font-weight:700;font-size:15px;white-space:nowrap;scroll-snap-align:start}
+nav button[aria-current=true]{background:var(--gold);border-color:var(--gold);color:#2a1a00}
+.scroll{overflow-x:auto}
+</style>
+<header>
+  <div class="wrap top">
+    <div class="brand" id="brand">Cocina argentina</div>
+    <div class="langs" id="langs" role="group" aria-label="Idioma / Язык / Lingua / Language"></div>
+  </div>
+  <div class="wrap hero">
+    <div>
+      <h1 id="h1">Recetas de cocina argentina</h1>
+      <p id="lead"></p>
+    </div>
+    <div class="sunbox" aria-hidden="true">
+      <svg viewBox="0 0 300 300">
+        <g class="rays" fill="#f6b40e">
+          <g id="ray"><path d="M150 18 L160 70 L140 70Z"/><path d="M150 40 C158 55 142 60 150 76" stroke="#f6b40e" stroke-width="5" fill="none"/></g>
+          <use href="#ray" transform="rotate(22.5 150 150)"/><use href="#ray" transform="rotate(45 150 150)"/><use href="#ray" transform="rotate(67.5 150 150)"/>
+          <use href="#ray" transform="rotate(90 150 150)"/><use href="#ray" transform="rotate(112.5 150 150)"/><use href="#ray" transform="rotate(135 150 150)"/>
+          <use href="#ray" transform="rotate(157.5 150 150)"/><use href="#ray" transform="rotate(180 150 150)"/><use href="#ray" transform="rotate(202.5 150 150)"/>
+          <use href="#ray" transform="rotate(225 150 150)"/><use href="#ray" transform="rotate(247.5 150 150)"/><use href="#ray" transform="rotate(270 150 150)"/>
+          <use href="#ray" transform="rotate(292.5 150 150)"/><use href="#ray" transform="rotate(315 150 150)"/><use href="#ray" transform="rotate(337.5 150 150)"/>
+        </g>
+        <circle cx="150" cy="150" r="72" fill="#f6b40e"/>
+        <circle cx="150" cy="150" r="72" fill="none" stroke="#c98a00" stroke-width="4"/>
+        <ellipse cx="150" cy="166" rx="52" ry="20" fill="#fff" opacity=".95"/>
+        <ellipse cx="150" cy="162" rx="36" ry="11" fill="#e8b46a"/>
+        <ellipse cx="146" cy="159" rx="22" ry="5" fill="#f3d39c"/>
+        <path d="M108 126 q8 -14 16 0 M176 126 q8 -14 16 0" stroke="#8a5a00" stroke-width="4" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+  <div class="stripe"></div>
+</header>
+<nav class="tabs" aria-label="Recetas"><div class="scroll" id="tabs"></div></nav>
+
+<style>
+main{padding-block:clamp(24px,4vw,48px)}
+.rhead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 24px;margin-bottom:20px}
+.rhead h2{font-size:clamp(32px,5vw,48px);color:light-dark(#1f5a8f,#9cc8ef)}
+.rhead p{margin:8px 0 0;color:var(--mut);max-width:42em}
+.meta{display:flex;gap:8px;flex-wrap:wrap}
+.meta span{background:var(--cel2);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font-weight:700;font-size:15px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:clamp(20px,3vw,40px);align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+.ing{background:var(--cel2);border:2px solid var(--line);border-radius:18px;padding:20px}
+@media(min-width:821px){.ing{position:sticky;top:84px}}
+.ing h3,.steps h3{font-size:24px;margin-bottom:10px}
+.ing h4{margin:16px 0 6px;font-size:14px;text-transform:none;color:var(--mut);font-weight:800}
+.ing ul{list-style:none;margin:0;padding:0}
+.ing label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px dashed var(--line);cursor:pointer}
+.ing input{width:22px;height:22px;flex:none;margin-top:3px;accent-color:#1f5a8f}
+.ing input:checked+span{text-decoration:line-through;opacity:.55}
+.reset{margin-top:12px;min-height:44px;border:0;background:none;color:light-dark(#1f5a8f,#9cc8ef);font-weight:800;padding:0;text-decoration:underline}
+.steps ol{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 18px 60px;margin-bottom:18px;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-2px;width:44px;height:44px;border-radius:50%;background:var(--cel);color:#fff;font:22px/44px "Alfa Slab One",serif;text-align:center}
+.steps li b{display:block;font-size:18px;margin-bottom:2px}
+.tip{margin-top:8px;padding:16px 18px;border-radius:14px;background:light-dark(#fff6dc,#2b230c);border-left:6px solid var(--gold)}
+.tip strong{display:block;margin-bottom:4px}
+footer{background:var(--cel);color:light-dark(#0d2236,#fff);padding:28px 0;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+</style>
+<main class="wrap" id="main" aria-live="polite"></main>
+<footer><div class="wrap"><span id="foot"></span><span>🇦🇷</span></div></footer>
+
+<script>
+{
+const UI={
+es:{brand:"Cocina argentina",h1:"Recetas de cocina argentina",lead:"Los clásicos de la mesa argentina, explicados paso a paso con cantidades, tiempos y temperaturas exactas. Elegí el idioma y la receta.",ing:"Ingredientes",steps:"Preparación",tip:"Consejo",time:"Tiempo",serv:"Porciones",reset:"Destildar todo",foot:"Recetario argentino · ¡Buen provecho!"},
+ru:{brand:"Аргентинская кухня",h1:"Рецепты аргентинской кухни",lead:"Классика аргентинского стола — шаг за шагом, с точными количествами, временем и температурой. Выберите язык и рецепт.",ing:"Ингредиенты",steps:"Приготовление",tip:"Совет",time:"Время",serv:"Порции",reset:"Снять все отметки",foot:"Аргентинская книга рецептов · Приятного аппетита!"},
+it:{brand:"Cucina argentina",h1:"Ricette della cucina argentina",lead:"I classici della tavola argentina, spiegati passo per passo con quantità, tempi e temperature precise. Scegli la lingua e la ricetta.",ing:"Ingredienti",steps:"Preparazione",tip:"Consiglio",time:"Tempo",serv:"Porzioni",reset:"Togli tutte le spunte",foot:"Ricettario argentino · Buon appetito!"},
+en:{brand:"Argentine cooking",h1:"Argentine recipes",lead:"The classics of the Argentine table, explained step by step with exact amounts, times and temperatures. Pick a language and a recipe.",ing:"Ingredients",steps:"Method",tip:"Tip",time:"Time",serv:"Servings",reset:"Clear all ticks",foot:"Argentine recipe book · Enjoy your meal!"}
+};
+const LN=[["es","🇦🇷 Español"],["ru","Русский"],["it","Italiano"],["en","English"]];
+
+const R=[
+{id:"milanesas",time:"45 min",serv:"4",
+es:{n:"Milanesas",d:"Bifes finos de carne, marinados en huevo con ajo y perejil, empanados y fritos hasta quedar dorados y crocantes.",
+ing:[["",["800 g de nalga, cuadrada o peceto, cortada en bifes de 5 mm","3 huevos","2 dientes de ajo bien picados","2 cucharadas de perejil fresco picado","1 cucharadita de sal y pimienta negra a gusto","300 g de pan rallado","1 litro de aceite de girasol para freír","1 limón cortado en gajos"]]],
+st:[["Preparar la carne","Sacale la grasa y los nervios a los bifes. Ponelos entre dos hojas de film y aplanalos con un martillo de cocina (o el fondo de una sartén) hasta 4–5 mm de espesor parejo."],["Marinar","En un bol, batí los huevos con el ajo, el perejil, la sal y la pimienta. Sumergí los bifes y dejalos 15 minutos (o hasta 2 horas tapados en la heladera)."],["Empanar","Pasá cada bife por el pan rallado y apretá bien con la palma de la mano de los dos lados. Para que queden más crocantes, volvé a pasarlos por huevo y otra vez por pan rallado (doble empanado)."],["Calentar el aceite","Calentá el aceite en una sartén honda a 170–175 °C. Si no tenés termómetro: tirá una miga de pan; tiene que burbujear enseguida sin quemarse."],["Freír","Freí de a 1 o 2 milanesas, 2–3 minutos por lado, hasta que estén bien doradas. No llenes la sartén: el aceite se enfría y quedan grasosas."],["Escurrir y servir","Escurrilas sobre papel absorbente y serví enseguida con gajos de limón, y con papas fritas o puré."]],
+tip:"Al horno: rociálas con un hilo de aceite y cocinalas a 200 °C, 10–12 minutos por lado. A la napolitana: cubrí cada milanesa frita con salsa de tomate, una feta de jamón y mozzarella, y gratiná 5 minutos. A caballo: con dos huevos fritos encima."},
+ru:{n:"Миланесы",d:"Тонкие говяжьи отбивные, маринованные в яйце с чесноком и петрушкой, панированные и обжаренные до золотистой хрустящей корочки.",
+ing:[["",["800 г говядины (огузок или кострец), нарезанной ломтиками по 5 мм","3 яйца","2 зубчика чеснока, мелко нарубленных","2 ст. л. рубленой свежей петрушки","1 ч. л. соли, чёрный перец по вкусу","300 г панировочных сухарей","1 л подсолнечного масла для жарки","1 лимон, нарезанный дольками"]]],
+st:[["Подготовить мясо","Срежьте с ломтиков жир и плёнки. Положите их между двумя слоями плёнки и отбейте молотком (или дном сковороды) до равномерной толщины 4–5 мм."],["Замариновать","В миске взбейте яйца с чесноком, петрушкой, солью и перцем. Опустите мясо в смесь и оставьте на 15 минут (или до 2 часов в холодильнике под крышкой)."],["Запанировать","Обваляйте каждый ломтик в сухарях, хорошо прижимая ладонью с обеих сторон. Для большей хрусткости ещё раз окуните в яйцо и снова в сухари (двойная панировка)."],["Разогреть масло","Разогрейте масло в глубокой сковороде до 170–175 °C. Без термометра: бросьте крошку хлеба — она должна сразу забурлить, но не подгореть."],["Обжарить","Жарьте по 1–2 миланесы, 2–3 минуты с каждой стороны, до золотистого цвета. Не перегружайте сковороду: масло остынет и миланесы станут жирными."],["Обсушить и подать","Выложите на бумажное полотенце и сразу подавайте с дольками лимона, картофелем фри или пюре."]],
+tip:"В духовке: сбрызните маслом и запекайте при 200 °C по 10–12 минут с каждой стороны. «По-неаполитански»: покройте жареную миланесу томатным соусом, ломтиком ветчины и моцареллой и запекайте 5 минут. «Верхом» (a caballo): с двумя яичницами сверху."},
+it:{n:"Milanesas",d:"Fettine sottili di manzo marinate nell'uovo con aglio e prezzemolo, impanate e fritte fino a diventare dorate e croccanti.",
+ing:[["",["800 g di manzo (fesa o sottofesa) tagliato a fettine di 5 mm","3 uova","2 spicchi d'aglio tritati finemente","2 cucchiai di prezzemolo fresco tritato","1 cucchiaino di sale e pepe nero a piacere","300 g di pangrattato","1 litro di olio di semi di girasole per friggere","1 limone a spicchi"]]],
+st:[["Preparare la carne","Togli grasso e nervetti dalle fettine. Mettile tra due fogli di pellicola e battile con il batticarne (o il fondo di una padella) fino a 4–5 mm di spessore uniforme."],["Marinare","In una ciotola sbatti le uova con aglio, prezzemolo, sale e pepe. Immergi le fettine e lasciale 15 minuti (o fino a 2 ore coperte in frigorifero)."],["Impanare","Passa ogni fettina nel pangrattato premendo bene con il palmo su entrambi i lati. Per una crosta più croccante ripassala nell'uovo e di nuovo nel pangrattato (doppia panatura)."],["Scaldare l'olio","Scalda l'olio in una padella profonda a 170–175 °C. Senza termometro: butta una briciola di pane, deve sfrigolare subito senza bruciare."],["Friggere","Friggi 1 o 2 milanesas alla volta, 2–3 minuti per lato, finché sono ben dorate. Non riempire troppo la padella: l'olio si raffredda e restano unte."],["Scolare e servire","Scolale su carta assorbente e servile subito con spicchi di limone e patatine fritte o purè."]],
+tip:"Al forno: un filo d'olio e 200 °C per 10–12 minuti per lato. Alla napoletana (napolitana): copri la milanesa fritta con salsa di pomodoro, una fetta di prosciutto cotto e mozzarella e gratina 5 minuti. A cavallo: con due uova fritte sopra."},
+en:{n:"Milanesas",d:"Thin beef cutlets marinated in egg with garlic and parsley, breaded and fried until golden and crisp.",
+ing:[["",["800 g beef round (topside or eye of round), cut into 5 mm steaks","3 eggs","2 garlic cloves, finely chopped","2 tbsp chopped fresh parsley","1 tsp salt and black pepper to taste","300 g dry breadcrumbs","1 litre sunflower oil for frying","1 lemon, cut into wedges"]]],
+st:[["Prepare the meat","Trim off fat and sinew. Place the steaks between two sheets of cling film and pound them with a meat mallet (or the bottom of a pan) to an even 4–5 mm."],["Marinate","In a bowl, beat the eggs with the garlic, parsley, salt and pepper. Add the steaks and leave for 15 minutes (or up to 2 hours, covered, in the fridge)."],["Bread","Coat each steak in breadcrumbs, pressing firmly with your palm on both sides. For extra crunch, dip again in egg and again in crumbs (double breading)."],["Heat the oil","Heat the oil in a deep frying pan to 170–175 °C. No thermometer? Drop in a crumb: it should sizzle at once without burning."],["Fry","Fry 1 or 2 at a time, 2–3 minutes per side, until deep golden. Don't crowd the pan, or the oil cools and they turn greasy."],["Drain and serve","Drain on kitchen paper and serve right away with lemon wedges and chips or mashed potatoes."]],
+tip:"Baked: drizzle with oil and bake at 200 °C for 10–12 minutes per side. Napolitana: top the fried milanesa with tomato sauce, a slice of ham and mozzarella, and grill for 5 minutes. A caballo: topped with two fried eggs."}},
+
+{id:"papas-fritas",time:"40 min",serv:"4",
+es:{n:"Papas fritas",d:"El acompañamiento clásico de la milanesa: bastones dorados por fuera y tiernos por dentro gracias a la doble fritura.",
+ing:[["",["1 kg de papas harinosas (blancas o negras)","1,5 litros de aceite de girasol","Sal fina a gusto"]]],
+st:[["Cortar","Pelá las papas y cortalas en bastones de 1 cm de grosor, todos del mismo tamaño para que se cocinen parejo."],["Lavar y remojar","Lavalas en agua fría hasta que el agua salga transparente y dejalas en remojo 30 minutos. Así pierden almidón y no se pegan."],["Secar muy bien","Escurrilas y secalas con un repasador limpio. Tienen que estar bien secas: el agua hace saltar el aceite."],["Primera fritura","Calentá el aceite a 150 °C y freí las papas por tandas 6–7 minutos, hasta que estén tiernas pero sin color. Retiralas y dejalas reposar 10 minutos."],["Segunda fritura","Subí el aceite a 180 °C y volvé a freírlas 2–3 minutos, hasta que estén doradas y crocantes."],["Salar y servir","Escurrilas sobre papel absorbente y salalas en el momento. Servilas enseguida."]],
+tip:"Nunca les pongas sal antes de freír: largan agua y quedan blandas."},
+ru:{n:"Картофель фри",d:"Классический гарнир к миланесе: брусочки, золотистые снаружи и нежные внутри благодаря двойной обжарке.",
+ing:[["",["1 кг рассыпчатого картофеля","1,5 л подсолнечного масла","Мелкая соль по вкусу"]]],
+st:[["Нарезать","Очистите картофель и нарежьте брусочками толщиной 1 см, одинакового размера, чтобы прожарились равномерно."],["Промыть и замочить","Промывайте в холодной воде, пока вода не станет прозрачной, затем замочите на 30 минут. Так уходит крахмал, и брусочки не слипаются."],["Тщательно обсушить","Откиньте и обсушите чистым полотенцем. Картофель должен быть совсем сухим: вода разбрызгивает масло."],["Первая обжарка","Разогрейте масло до 150 °C и жарьте порциями 6–7 минут, до мягкости, но без румяности. Выньте и дайте отдохнуть 10 минут."],["Вторая обжарка","Доведите масло до 180 °C и жарьте ещё 2–3 минуты до золотистой хрустящей корочки."],["Посолить и подать","Выложите на бумажное полотенце, сразу посолите и подавайте."]],
+tip:"Никогда не солите картофель до жарки: он пустит сок и станет мягким."},
+it:{n:"Patatine fritte",d:"Il contorno classico della milanesa: bastoncini dorati fuori e morbidi dentro grazie alla doppia frittura.",
+ing:[["",["1 kg di patate farinose","1,5 litri di olio di semi di girasole","Sale fino q.b."]]],
+st:[["Tagliare","Sbuccia le patate e tagliale a bastoncini spessi 1 cm, tutti uguali perché cuociano in modo uniforme."],["Lavare e mettere a bagno","Sciacquale in acqua fredda finché l'acqua è limpida e lasciale a bagno 30 minuti. Perdono amido e non si attaccano."],["Asciugare benissimo","Scolale e asciugale con un canovaccio pulito. Devono essere ben asciutte: l'acqua fa schizzare l'olio."],["Prima frittura","Scalda l'olio a 150 °C e friggi a porzioni per 6–7 minuti, finché sono tenere ma ancora chiare. Scolale e lasciale riposare 10 minuti."],["Seconda frittura","Porta l'olio a 180 °C e friggile di nuovo 2–3 minuti, finché sono dorate e croccanti."],["Salare e servire","Scolale su carta assorbente, salale subito e servile."]],
+tip:"Non salare mai le patate prima di friggerle: rilasciano acqua e diventano molli."},
+en:{n:"Chips (French fries)",d:"The classic side for milanesas: golden outside and fluffy inside thanks to double frying.",
+ing:[["",["1 kg floury potatoes","1.5 litres sunflower oil","Fine salt to taste"]]],
+st:[["Cut","Peel the potatoes and cut into 1 cm sticks, all the same size so they cook evenly."],["Rinse and soak","Rinse in cold water until it runs clear, then soak for 30 minutes. This removes starch so they don't stick."],["Dry thoroughly","Drain and dry with a clean tea towel. They must be completely dry: water makes the oil spit."],["First fry","Heat the oil to 150 °C and fry in batches for 6–7 minutes, until tender but still pale. Lift out and rest for 10 minutes."],["Second fry","Raise the oil to 180 °C and fry again for 2–3 minutes, until golden and crisp."],["Salt and serve","Drain on kitchen paper, salt straight away and serve."]],
+tip:"Never salt potatoes before frying: they release water and go soft."}},
+
+{id:"pure",time:"35 min",serv:"4",
+es:{n:"Puré de papas",d:"Suave y cremoso, con manteca, leche caliente y un toque de nuez moscada. El otro gran compañero de la milanesa.",
+ing:[["",["1 kg de papas","50 g de manteca","200 ml de leche","Sal fina","Nuez moscada rallada (una pizca)","Pimienta blanca (opcional)"]]],
+st:[["Pelar y cortar","Pelá las papas y cortalas en trozos de tamaño parecido (unos 4 cm)."],["Hervir","Ponelas en una olla con agua fría y sal (que las cubra 2 cm). Hervilas 20–25 minutos, hasta que un cuchillo entre sin ninguna resistencia."],["Secar","Escurrilas bien y devolvelas a la olla 1–2 minutos a fuego bajo para que se evapore el agua que queda."],["Pisar","Pisalas con un pisapapas mientras están calientes. No uses licuadora ni minipimer: el puré se pone gomoso."],["Agregar manteca y leche","Calentá la leche. Sumá la manteca y después la leche caliente de a poco, mezclando con cuchara de madera hasta lograr la textura que te guste."],["Condimentar","Salá a gusto y agregá una pizca de nuez moscada (y pimienta blanca si querés). Serví caliente."]],
+tip:"Para un puré mixto, reemplazá la mitad de las papas por calabaza o zapallo hervido."},
+ru:{n:"Картофельное пюре",d:"Нежное и кремовое, со сливочным маслом, горячим молоком и щепоткой мускатного ореха. Второй великий спутник миланесы.",
+ing:[["",["1 кг картофеля","50 г сливочного масла","200 мл молока","Мелкая соль","Тёртый мускатный орех (щепотка)","Белый перец (по желанию)"]]],
+st:[["Очистить и нарезать","Очистите картофель и нарежьте кусками примерно одного размера (около 4 см)."],["Отварить","Залейте холодной подсоленной водой (на 2 см выше картофеля). Варите 20–25 минут, пока нож не будет входить без сопротивления."],["Подсушить","Хорошо слейте воду и подержите картофель в кастрюле 1–2 минуты на слабом огне, чтобы испарилась остаточная влага."],["Размять","Разомните толкушкой, пока горячий. Не используйте блендер: пюре станет клейким."],["Добавить масло и молоко","Подогрейте молоко. Добавьте масло, затем понемногу горячее молоко, перемешивая деревянной ложкой до желаемой консистенции."],["Приправить","Посолите по вкусу и добавьте щепотку мускатного ореха (и белый перец, если хотите). Подавайте горячим."]],
+tip:"Для смешанного пюре замените половину картофеля варёной тыквой."},
+it:{n:"Purè di patate",d:"Morbido e cremoso, con burro, latte caldo e un pizzico di noce moscata. L'altro grande compagno della milanesa.",
+ing:[["",["1 kg di patate","50 g di burro","200 ml di latte","Sale fino","Noce moscata grattugiata (un pizzico)","Pepe bianco (facoltativo)"]]],
+st:[["Sbucciare e tagliare","Sbuccia le patate e tagliale a pezzi di grandezza simile (circa 4 cm)."],["Lessare","Mettile in una pentola con acqua fredda salata (2 cm sopra le patate). Lessale 20–25 minuti, finché un coltello entra senza resistenza."],["Asciugare","Scolale bene e rimettile nella pentola 1–2 minuti a fuoco basso, perché evapori l'acqua rimasta."],["Schiacciare","Schiacciale con lo schiacciapatate finché sono calde. Non usare frullatore o minipimer: il purè diventa colloso."],["Aggiungere burro e latte","Scalda il latte. Unisci il burro e poi il latte caldo poco alla volta, mescolando con un cucchiaio di legno fino alla consistenza che preferisci."],["Condire","Sala a piacere e aggiungi un pizzico di noce moscata (e pepe bianco se vuoi). Servi caldo."]],
+tip:"Per un purè misto sostituisci metà delle patate con zucca lessata."},
+en:{n:"Mashed potatoes",d:"Smooth and creamy, with butter, hot milk and a touch of nutmeg. The other great partner for milanesas.",
+ing:[["",["1 kg potatoes","50 g butter","200 ml milk","Fine salt","Grated nutmeg (a pinch)","White pepper (optional)"]]],
+st:[["Peel and cut","Peel the potatoes and cut into evenly sized chunks (about 4 cm)."],["Boil","Cover with cold salted water (2 cm above the potatoes). Boil for 20–25 minutes, until a knife slides in with no resistance."],["Dry","Drain well and return to the pot over low heat for 1–2 minutes to steam off the remaining water."],["Mash","Mash with a potato masher while hot. Don't use a blender: it turns the mash gluey."],["Add butter and milk","Heat the milk. Stir in the butter, then the hot milk a little at a time, with a wooden spoon, until it's as smooth as you like."],["Season","Salt to taste and add a pinch of nutmeg (and white pepper if you like). Serve hot."]],
+tip:"For a mixed mash, swap half the potatoes for boiled pumpkin or squash."}},
+
+{id:"pastel-de-papa",time:"1 h 30 min",serv:"6",
+es:{n:"Pastel de papa",d:"Carne picada bien condimentada con huevo duro y aceitunas, entre dos capas de puré, gratinado al horno.",
+ing:[["Puré",["1,5 kg de papas","60 g de manteca","200 ml de leche","Sal y nuez moscada"]],["Relleno",["750 g de carne picada","2 cebollas medianas picadas","1 morrón rojo picado","1 cebolla de verdeo picada","2 dientes de ajo picados","3 cucharadas de aceite","1 cucharadita de pimentón dulce","1 cucharadita de comino","½ cucharadita de ají molido","Sal y pimienta","2 huevos duros picados","100 g de aceitunas verdes en rodajas","50 g de pasas de uva (opcional)"]],["Para gratinar",["1 huevo batido","2 cucharadas de azúcar o de queso rallado","Manteca para la fuente"]]],
+st:[["Hacer el puré","Prepará el puré como en la receta de puré, pero con menos leche: tiene que quedar firme para que el pastel se pueda cortar."],["Rehogar","En una sartén grande con el aceite, rehogá la cebolla, el morrón y el verdeo 10 minutos a fuego medio, hasta que estén tiernos. Sumá el ajo 1 minuto."],["Cocinar la carne","Agregá la carne picada, desgranala con cuchara de madera y cocinala hasta que pierda el color rosado (5–7 minutos)."],["Condimentar","Sumá pimentón, comino, ají molido, sal y pimienta. Cociná 2 minutos más, apagá el fuego y dejá entibiar. Mezclá con el huevo duro, las aceitunas y las pasas."],["Armar","Enmantecá una fuente de 30 × 20 cm. Poné la mitad del puré, alisalo, cubrí con todo el relleno y tapá con el resto del puré. Marcá la superficie con un tenedor."],["Gratinar","Pintá con huevo batido y espolvoreá azúcar (el toque dulce tradicional) o queso rallado. Horneá a 200 °C, 25–30 minutos, hasta que esté dorado."],["Reposar","Dejalo reposar 10 minutos antes de cortarlo para que las porciones salgan prolijas."]],
+tip:"El relleno queda más rico si lo preparás el día anterior. Muchas familias lo hacen sin pasas: es cuestión de gustos."},
+ru:{n:"Пастель де папа (картофельная запеканка)",d:"Пряный мясной фарш с варёным яйцом и оливками между двумя слоями пюре, запечённый до золотистой корочки.",
+ing:[["Пюре",["1,5 кг картофеля","60 г сливочного масла","200 мл молока","Соль и мускатный орех"]],["Начинка",["750 г мясного фарша","2 средние луковицы, нарубленные","1 красный болгарский перец, нарубленный","1 стебель зелёного лука, нарубленный","2 зубчика чеснока, нарубленные","3 ст. л. растительного масла","1 ч. л. сладкой паприки","1 ч. л. молотого кумина (зиры)","½ ч. л. хлопьев острого перца","Соль и перец","2 варёных яйца, нарубленные","100 г зелёных оливок кружочками","50 г изюма (по желанию)"]],["Для корочки",["1 взбитое яйцо","2 ст. л. сахара или тёртого сыра","Сливочное масло для формы"]]],
+st:[["Сделать пюре","Приготовьте пюре по рецепту выше, но с меньшим количеством молока: оно должно быть плотным, чтобы запеканка резалась."],["Обжарить овощи","В большой сковороде с маслом обжаривайте лук, перец и зелёный лук 10 минут на среднем огне до мягкости. Добавьте чеснок на 1 минуту."],["Приготовить фарш","Добавьте фарш, разбивая комки деревянной ложкой, и жарьте, пока он не перестанет быть розовым (5–7 минут)."],["Приправить","Добавьте паприку, кумин, острый перец, соль и перец. Готовьте ещё 2 минуты, снимите с огня и слегка остудите. Смешайте с яйцом, оливками и изюмом."],["Собрать","Смажьте маслом форму 30 × 20 см. Выложите половину пюре, разровняйте, сверху всю начинку, затем оставшееся пюре. Проведите по поверхности вилкой."],["Запечь","Смажьте взбитым яйцом и посыпьте сахаром (традиционная сладкая нотка) или тёртым сыром. Запекайте при 200 °C 25–30 минут до золотистого цвета."],["Дать постоять","Дайте постоять 10 минут перед нарезкой, чтобы куски получились ровными."]],
+tip:"Начинка вкуснее, если приготовить её накануне. Многие семьи делают её без изюма — дело вкуса."},
+it:{n:"Pastel de papa (pasticcio di patate)",d:"Carne macinata ben speziata con uova sode e olive, tra due strati di purè, gratinata al forno.",
+ing:[["Purè",["1,5 kg di patate","60 g di burro","200 ml di latte","Sale e noce moscata"]],["Ripieno",["750 g di carne macinata di manzo","2 cipolle medie tritate","1 peperone rosso tritato","1 cipollotto tritato","2 spicchi d'aglio tritati","3 cucchiai d'olio","1 cucchiaino di paprica dolce","1 cucchiaino di cumino","½ cucchiaino di peperoncino in fiocchi","Sale e pepe","2 uova sode tritate","100 g di olive verdi a rondelle","50 g di uvetta (facoltativa)"]],["Per gratinare",["1 uovo sbattuto","2 cucchiai di zucchero o di formaggio grattugiato","Burro per la teglia"]]],
+st:[["Preparare il purè","Prepara il purè come nella ricetta del purè, ma con meno latte: deve restare sodo perché il pasticcio si possa tagliare."],["Soffriggere","In una padella grande con l'olio fai appassire cipolla, peperone e cipollotto 10 minuti a fuoco medio. Aggiungi l'aglio per 1 minuto."],["Cuocere la carne","Unisci la carne, sgranala con un cucchiaio di legno e cuocila finché non è più rosa (5–7 minuti)."],["Insaporire","Aggiungi paprica, cumino, peperoncino, sale e pepe. Cuoci altri 2 minuti, spegni e lascia intiepidire. Mescola con uova sode, olive e uvetta."],["Comporre","Imburra una teglia di 30 × 20 cm. Stendi metà del purè, livellalo, copri con tutto il ripieno e poi con il resto del purè. Righe con una forchetta sulla superficie."],["Gratinare","Spennella con l'uovo sbattuto e cospargi di zucchero (il tocco dolce tradizionale) o formaggio grattugiato. Inforna a 200 °C per 25–30 minuti, finché è dorato."],["Riposare","Lascia riposare 10 minuti prima di tagliare, così le porzioni vengono ordinate."]],
+tip:"Il ripieno è ancora più buono preparato il giorno prima. Molte famiglie lo fanno senza uvetta: è questione di gusti."},
+en:{n:"Pastel de papa (Argentine cottage pie)",d:"Well-spiced minced beef with hard-boiled egg and olives between two layers of mash, baked until golden.",
+ing:[["Mash",["1.5 kg potatoes","60 g butter","200 ml milk","Salt and nutmeg"]],["Filling",["750 g minced beef","2 medium onions, chopped","1 red pepper, chopped","1 spring onion, chopped","2 garlic cloves, chopped","3 tbsp oil","1 tsp sweet paprika","1 tsp ground cumin","½ tsp chilli flakes","Salt and pepper","2 hard-boiled eggs, chopped","100 g green olives, sliced","50 g raisins (optional)"]],["Topping",["1 beaten egg","2 tbsp sugar or grated cheese","Butter for the dish"]]],
+st:[["Make the mash","Make the mash as in the mashed-potato recipe, but with less milk: it needs to be firm so the pie slices cleanly."],["Soften the vegetables","In a large pan with the oil, cook the onion, pepper and spring onion over medium heat for 10 minutes until soft. Add the garlic for 1 minute."],["Cook the beef","Add the mince, break it up with a wooden spoon and cook until no longer pink (5–7 minutes)."],["Season","Add paprika, cumin, chilli, salt and pepper. Cook 2 more minutes, take off the heat and let cool slightly. Stir in the egg, olives and raisins."],["Assemble","Butter a 30 × 20 cm dish. Spread half the mash, top with all the filling, then cover with the rest of the mash. Mark the top with a fork."],["Bake","Brush with beaten egg and sprinkle with sugar (the traditional sweet touch) or grated cheese. Bake at 200 °C for 25–30 minutes until golden."],["Rest","Rest for 10 minutes before cutting so the portions hold their shape."]],
+tip:"The filling tastes even better made the day before. Many families leave out the raisins: it's a matter of taste."}},
+
+{id:"canelones",time:"2 h",serv:"6 (18 canelones)",
+es:{n:"Canelones de verdura y ricota",d:"Panqueques finos rellenos de acelga, ricota y queso, cubiertos con salsa blanca y tuco, gratinados al horno. Plato de domingo.",
+ing:[["Panqueques (unos 18)",["3 huevos","250 g de harina 0000","500 ml de leche","1 pizca de sal","Manteca para la sartén"]],["Relleno",["1 kg de acelga o espinaca (500 g ya hervida y exprimida)","500 g de ricota","1 cebolla picada","100 g de queso rallado","1 huevo","Sal, pimienta y nuez moscada"]],["Salsa blanca",["50 g de manteca","50 g de harina","500 ml de leche","Sal y nuez moscada"]],["Para terminar",["500 ml de tuco (ver la receta de tallarines)","50 g de queso rallado"]]],
+st:[["Masa de panqueques","Licuá los huevos, la harina, la leche y la sal hasta que no queden grumos. Dejá reposar la mezcla 20 minutos."],["Cocinar los panqueques","Enmantecá apenas una sartén de 20 cm caliente, poné medio cucharón de mezcla y girá para cubrir el fondo. Cociná 1 minuto, dalo vuelta y cociná 30 segundos más. Apilalos."],["Preparar la verdura","Hervé la acelga 3 minutos, enfriala con agua fría, exprimila muy bien con las manos y picala fina."],["Relleno","Rehogá la cebolla en un poco de aceite 8 minutos. Mezclá en un bol con la acelga, la ricota, el queso y el huevo. Condimentá con sal, pimienta y nuez moscada."],["Salsa blanca","Derretí la manteca, agregá la harina y revolvé 1 minuto. Sumá la leche fría de a poco, batiendo sin parar, y cociná 5 minutos hasta que espese. Condimentá."],["Armar","Poné 2 cucharadas de relleno en el borde de cada panqueque y enrollalo. En una fuente, poné un poco de tuco en la base y acomodá los canelones con el cierre hacia abajo."],["Cubrir y hornear","Cubrí con la salsa blanca, después con el tuco y espolvoreá queso rallado. Horneá a 180 °C, 20–25 minutos, hasta que burbujee y se dore."]],
+tip:"Podés hacer los panqueques el día anterior y guardarlos en la heladera, separados con papel manteca."},
+ru:{n:"Канелонес со шпинатом и рикоттой",d:"Тонкие блинчики с начинкой из мангольда, рикотты и сыра под соусом бешамель и томатным соусом, запечённые в духовке. Воскресное блюдо.",
+ing:[["Блинчики (около 18)",["3 яйца","250 г пшеничной муки высшего сорта","500 мл молока","Щепотка соли","Сливочное масло для сковороды"]],["Начинка",["1 кг мангольда или шпината (500 г после варки и отжима)","500 г рикотты","1 луковица, нарубленная","100 г тёртого сыра","1 яйцо","Соль, перец и мускатный орех"]],["Соус бешамель",["50 г сливочного масла","50 г муки","500 мл молока","Соль и мускатный орех"]],["Для завершения",["500 мл томатного соуса (см. рецепт тальяринес)","50 г тёртого сыра"]]],
+st:[["Тесто для блинчиков","Взбейте в блендере яйца, муку, молоко и соль до однородности. Дайте тесту постоять 20 минут."],["Испечь блинчики","Слегка смажьте маслом горячую сковороду 20 см, влейте половник теста и распределите по дну. Жарьте 1 минуту, переверните и ещё 30 секунд. Складывайте стопкой."],["Подготовить зелень","Отварите мангольд 3 минуты, охладите холодной водой, очень хорошо отожмите руками и мелко нарубите."],["Начинка","Обжарьте лук на небольшом количестве масла 8 минут. В миске смешайте с зеленью, рикоттой, сыром и яйцом. Приправьте солью, перцем и мускатным орехом."],["Бешамель","Растопите масло, добавьте муку и помешивайте 1 минуту. Понемногу вливайте холодное молоко, всё время взбивая, и варите 5 минут до загустения. Приправьте."],["Собрать","Положите 2 ст. л. начинки на край каждого блинчика и сверните трубочкой. На дно формы налейте немного томатного соуса и уложите канелонес швом вниз."],["Залить и запечь","Покройте бешамелем, затем томатным соусом и посыпьте сыром. Запекайте при 180 °C 20–25 минут, пока не забурлит и не подрумянится."]],
+tip:"Блинчики можно испечь накануне и хранить в холодильнике, переложив пергаментом."},
+it:{n:"Cannelloni di verdura e ricotta",d:"Crespelle sottili ripiene di bietola, ricotta e formaggio, coperte di besciamella e sugo e gratinate al forno. Piatto della domenica.",
+ing:[["Crespelle (circa 18)",["3 uova","250 g di farina 00","500 ml di latte","1 pizzico di sale","Burro per la padella"]],["Ripieno",["1 kg di bietola o spinaci (500 g lessati e strizzati)","500 g di ricotta","1 cipolla tritata","100 g di formaggio grattugiato","1 uovo","Sale, pepe e noce moscata"]],["Besciamella",["50 g di burro","50 g di farina","500 ml di latte","Sale e noce moscata"]],["Per finire",["500 ml di sugo (vedi la ricetta dei tallarines)","50 g di formaggio grattugiato"]]],
+st:[["Pastella","Frulla uova, farina, latte e sale fino a eliminare i grumi. Lascia riposare 20 minuti."],["Cuocere le crespelle","Imburra appena una padella calda di 20 cm, versa mezzo mestolo di pastella e ruota per coprire il fondo. Cuoci 1 minuto, gira e cuoci altri 30 secondi. Impilale."],["Preparare la verdura","Lessa la bietola 3 minuti, raffreddala in acqua fredda, strizzala benissimo con le mani e tritala fine."],["Ripieno","Fai appassire la cipolla in poco olio per 8 minuti. In una ciotola mescolala con verdura, ricotta, formaggio e uovo. Condisci con sale, pepe e noce moscata."],["Besciamella","Sciogli il burro, aggiungi la farina e mescola 1 minuto. Versa il latte freddo poco alla volta sbattendo senza sosta e cuoci 5 minuti finché addensa. Condisci."],["Comporre","Metti 2 cucchiai di ripieno sul bordo di ogni crespella e arrotolala. Versa un po' di sugo sul fondo della teglia e sistema i cannelloni con la chiusura verso il basso."],["Coprire e infornare","Copri con la besciamella, poi con il sugo e spolvera di formaggio. Inforna a 180 °C per 20–25 minuti, finché bolle e si colora."]],
+tip:"Le crespelle si possono fare il giorno prima e conservare in frigo, separate con carta da forno."},
+en:{n:"Spinach and ricotta cannelloni",d:"Thin crêpes filled with chard, ricotta and cheese, topped with white sauce and tomato sauce, and baked. A Sunday classic.",
+ing:[["Crêpes (about 18)",["3 eggs","250 g plain flour","500 ml milk","1 pinch of salt","Butter for the pan"]],["Filling",["1 kg chard or spinach (500 g once boiled and squeezed)","500 g ricotta","1 onion, chopped","100 g grated cheese","1 egg","Salt, pepper and nutmeg"]],["White sauce",["50 g butter","50 g flour","500 ml milk","Salt and nutmeg"]],["To finish",["500 ml tomato sauce (see the tallarines recipe)","50 g grated cheese"]]],
+st:[["Crêpe batter","Blend the eggs, flour, milk and salt until smooth. Rest the batter for 20 minutes."],["Cook the crêpes","Lightly butter a hot 20 cm pan, add half a ladle of batter and swirl to coat. Cook 1 minute, flip and cook 30 seconds more. Stack them."],["Prepare the greens","Boil the chard for 3 minutes, cool in cold water, squeeze out very well by hand and chop finely."],["Filling","Soften the onion in a little oil for 8 minutes. Mix in a bowl with the greens, ricotta, cheese and egg. Season with salt, pepper and nutmeg."],["White sauce","Melt the butter, add the flour and stir for 1 minute. Pour in the cold milk little by little, whisking constantly, and cook for 5 minutes until thick. Season."],["Assemble","Put 2 tablespoons of filling on the edge of each crêpe and roll up. Spread a little tomato sauce in a baking dish and lay the cannelloni seam side down."],["Cover and bake","Cover with the white sauce, then the tomato sauce, and sprinkle with cheese. Bake at 180 °C for 20–25 minutes until bubbling and golden."]],
+tip:"You can make the crêpes the day before and keep them in the fridge, layered with baking paper."}},
+
+{id:"tallarines",time:"1 h 30 min",serv:"4",
+es:{n:"Tallarines caseros con tuco",d:"Pasta al huevo hecha a mano, cortada a cuchillo, con el tuco de tomate de la abuela, cocinado lento.",
+ing:[["Masa",["400 g de harina 000","4 huevos","1 cucharada de aceite","1 pizca de sal"]],["Tuco",["800 g de tomate triturado o perita en lata","1 cebolla picada","1 morrón rojo picado","2 dientes de ajo picados","3 cucharadas de aceite de oliva","1 hoja de laurel","1 cucharadita de orégano","1 cucharadita de azúcar","Sal y pimienta","Albahaca fresca (opcional)"]],["Para cocinar y servir",["4 litros de agua","40 g de sal gruesa","Queso rallado"]]],
+st:[["Hacer la masa","Poné la harina en forma de corona sobre la mesada. En el centro, los huevos, el aceite y la sal. Integrá con un tenedor desde el centro hacia afuera."],["Amasar y reposar","Amasá 10 minutos, hasta que la masa esté lisa y elástica. Envolvela en film y dejala descansar 30 minutos a temperatura ambiente."],["Empezar el tuco","Mientras tanto, rehogá la cebolla y el morrón en el aceite de oliva 10 minutos a fuego medio. Sumá el ajo 1 minuto."],["Cocinar el tuco","Agregá el tomate, el laurel, el orégano, el azúcar, sal y pimienta. Tapá y cociná a fuego mínimo 40 minutos, revolviendo de vez en cuando. Al final, albahaca."],["Estirar y cortar","Dividí la masa en 4. Estirá cada parte con palo de amasar (o máquina) hasta 1–2 mm. Enharinala, enrollala sin apretar y cortala en tiras de 5–6 mm. Desenrollá y dejá orear 15 minutos."],["Hervir","Hervé el agua con la sal gruesa. Echá los tallarines y cocinalos 2–4 minutos (la pasta fresca se hace rápido): probalos, tienen que estar al dente."],["Servir","Escurrilos, mezclalos con el tuco caliente y serví con queso rallado."]],
+tip:"Para un tuco con carne, dorá antes 500 g de carne en trozos (tapa de asado o roast beef) y cocinala con el tomate 1 h 30 min."},
+ru:{n:"Домашние тальяринес с томатным соусом",d:"Яичная лапша ручной работы, нарезанная ножом, с бабушкиным томатным соусом «туко» медленного томления.",
+ing:[["Тесто",["400 г пшеничной муки","4 яйца","1 ст. л. растительного масла","Щепотка соли"]],["Соус туко",["800 г консервированных томатов (протёртых или целых)","1 луковица, нарубленная","1 красный болгарский перец, нарубленный","2 зубчика чеснока, нарубленные","3 ст. л. оливкового масла","1 лавровый лист","1 ч. л. орегано","1 ч. л. сахара","Соль и перец","Свежий базилик (по желанию)"]],["Для варки и подачи",["4 л воды","40 г крупной соли","Тёртый сыр"]]],
+st:[["Замесить тесто","Насыпьте муку горкой с углублением. В центр — яйца, масло и соль. Вилкой постепенно вмешивайте муку от центра к краям."],["Вымесить и дать отдохнуть","Месите 10 минут, пока тесто не станет гладким и эластичным. Заверните в плёнку и оставьте на 30 минут при комнатной температуре."],["Начать соус","Тем временем обжарьте лук и перец в оливковом масле 10 минут на среднем огне. Добавьте чеснок на 1 минуту."],["Томить соус","Добавьте томаты, лавровый лист, орегано, сахар, соль и перец. Накройте и томите на минимальном огне 40 минут, иногда помешивая. В конце — базилик."],["Раскатать и нарезать","Разделите тесто на 4 части. Раскатайте каждую скалкой (или машинкой) до 1–2 мм. Присыпьте мукой, сверните рулетом, не сдавливая, и нарежьте полосками 5–6 мм. Разверните и подсушите 15 минут."],["Сварить","Доведите воду с солью до кипения. Варите тальяринес 2–4 минуты (свежая паста готовится быстро): попробуйте — они должны быть al dente."],["Подать","Откиньте, смешайте с горячим соусом и подавайте с тёртым сыром."]],
+tip:"Для соуса с мясом сначала обжарьте 500 г говядины кусками и тушите её с томатами 1 ч 30 мин."},
+it:{n:"Tallarines fatti in casa al sugo",d:"Tagliatelle all'uovo fatte a mano, tagliate a coltello, con il sugo di pomodoro della nonna cotto lentamente.",
+ing:[["Impasto",["400 g di farina 0","4 uova","1 cucchiaio d'olio","1 pizzico di sale"]],["Sugo (tuco)",["800 g di pomodori pelati o polpa","1 cipolla tritata","1 peperone rosso tritato","2 spicchi d'aglio tritati","3 cucchiai d'olio extravergine","1 foglia d'alloro","1 cucchiaino di origano","1 cucchiaino di zucchero","Sale e pepe","Basilico fresco (facoltativo)"]],["Per cuocere e servire",["4 litri d'acqua","40 g di sale grosso","Formaggio grattugiato"]]],
+st:[["Fare l'impasto","Disponi la farina a fontana sul piano. Al centro uova, olio e sale. Incorpora con una forchetta dal centro verso l'esterno."],["Impastare e riposare","Impasta 10 minuti finché la pasta è liscia ed elastica. Avvolgila nella pellicola e lasciala riposare 30 minuti a temperatura ambiente."],["Iniziare il sugo","Intanto fai appassire cipolla e peperone nell'olio 10 minuti a fuoco medio. Aggiungi l'aglio per 1 minuto."],["Cuocere il sugo","Unisci pomodoro, alloro, origano, zucchero, sale e pepe. Copri e cuoci a fuoco minimo 40 minuti, mescolando ogni tanto. Alla fine il basilico."],["Stendere e tagliare","Dividi l'impasto in 4. Stendi ogni parte col mattarello (o la macchina) a 1–2 mm. Infarinala, arrotolala senza stringere e taglia strisce di 5–6 mm. Srotolale e lasciale asciugare 15 minuti."],["Lessare","Porta a bollore l'acqua con il sale grosso. Cuoci i tallarines 2–4 minuti (la pasta fresca è veloce): assaggia, devono essere al dente."],["Servire","Scolali, condiscili con il sugo caldo e servi con formaggio grattugiato."]],
+tip:"Per un sugo con carne, rosola prima 500 g di manzo a pezzi e cuocilo con il pomodoro per 1 ora e 30 minuti."},
+en:{n:"Homemade tallarines with tuco",d:"Hand-made egg noodles, knife-cut, with grandma's slow-cooked tomato sauce (tuco).",
+ing:[["Dough",["400 g plain flour","4 eggs","1 tbsp oil","1 pinch of salt"]],["Tuco (tomato sauce)",["800 g tinned crushed or whole tomatoes","1 onion, chopped","1 red pepper, chopped","2 garlic cloves, chopped","3 tbsp olive oil","1 bay leaf","1 tsp dried oregano","1 tsp sugar","Salt and pepper","Fresh basil (optional)"]],["To cook and serve",["4 litres water","40 g coarse salt","Grated cheese"]]],
+st:[["Make the dough","Pile the flour on the worktop and make a well. Put the eggs, oil and salt in the middle. Work it together with a fork, from the centre outwards."],["Knead and rest","Knead for 10 minutes until smooth and elastic. Wrap in cling film and rest for 30 minutes at room temperature."],["Start the sauce","Meanwhile, soften the onion and pepper in the olive oil over medium heat for 10 minutes. Add the garlic for 1 minute."],["Simmer the sauce","Add the tomatoes, bay leaf, oregano, sugar, salt and pepper. Cover and simmer on the lowest heat for 40 minutes, stirring now and then. Add basil at the end."],["Roll and cut","Divide the dough into 4. Roll each piece with a rolling pin (or pasta machine) to 1–2 mm. Flour it, roll it up loosely and cut into 5–6 mm strips. Unroll and let dry for 15 minutes."],["Boil","Bring the water and coarse salt to the boil. Cook the tallarines for 2–4 minutes (fresh pasta is quick): taste, they should be al dente."],["Serve","Drain, toss with the hot sauce and serve with grated cheese."]],
+tip:"For a meat tuco, first brown 500 g of beef in chunks and simmer it with the tomatoes for 1 hour 30 minutes."}},
+
+{id:"empanadas",time:"2 h + 2 h de frío",serv:"12",
+es:{n:"Empanadas de carne",d:"Las empanadas criollas al horno: masa casera, relleno jugoso de carne con cebolla, huevo duro y aceitunas, y el repulgue a mano.",
+ing:[["Masa (o 12 tapas compradas)",["500 g de harina 000","100 g de grasa vacuna o manteca","1 cucharadita de sal","250 ml de agua tibia (aproximadamente)"]],["Relleno",["500 g de carne picada especial (o nalga cortada a cuchillo)","2 cebollas grandes picadas","1 cebolla de verdeo picada","1 morrón rojo picado","50 g de grasa vacuna o 4 cucharadas de aceite","1 cucharada de pimentón dulce","1 cucharadita de comino","½ cucharadita de ají molido","Sal y pimienta","2 huevos duros picados","80 g de aceitunas verdes picadas"]],["Para pintar",["1 huevo batido"]]],
+st:[["Hacer la masa","Derretí la grasa en el agua tibia con la sal. Echala de a poco sobre la harina y amasá 5 minutos hasta tener una masa lisa y suave. Tapala y dejala descansar 30 minutos."],["Rehogar","En una olla, con la grasa o el aceite, rehogá las cebollas, el verdeo y el morrón 15 minutos a fuego bajo, hasta que estén transparentes y muy tiernos."],["Cocinar la carne","Agregá la carne y cociná solo 5 minutos, hasta que cambie de color. No la cocines de más: termina en el horno y así queda jugosa."],["Condimentar y enfriar","Sumá pimentón, comino, ají molido, sal y pimienta. Pasá el relleno a una fuente y llevalo a la heladera al menos 2 horas (mejor de un día para otro): la grasa se solidifica y el relleno queda jugoso."],["Cortar las tapas","Estirá la masa a 2–3 mm de espesor y cortá discos de 12–13 cm de diámetro."],["Rellenar y cerrar","Poné una cucharada colmada de relleno frío en el centro, un poco de huevo duro y aceituna. Humedecé el borde con agua, doblá al medio, apretá y hacé el repulgue (doblando el borde en pliegues sucesivos) o cerrá con un tenedor."],["Hornear","Pintalas con huevo batido. Horneá en horno precalentado a 220 °C, 15–18 minutos, hasta que estén bien doradas. Dejalas reposar 5 minutos antes de comer."]],
+tip:"Fritas: en aceite a 170 °C, 3 minutos por lado. Para comerlas como en el norte, sumá papa hervida en cubitos al relleno."},
+ru:{n:"Эмпанадас с мясом",d:"Креольские эмпанадас из духовки: домашнее тесто, сочная мясная начинка с луком, варёным яйцом и оливками и защип «репульге» вручную.",
+ing:[["Тесто (или 12 готовых кружков)",["500 г пшеничной муки","100 г говяжьего жира или сливочного масла","1 ч. л. соли","Около 250 мл тёплой воды"]],["Начинка",["500 г говяжьего фарша (или огузка, мелко нарубленного ножом)","2 крупные луковицы, нарубленные","1 стебель зелёного лука, нарубленный","1 красный болгарский перец, нарубленный","50 г говяжьего жира или 4 ст. л. масла","1 ст. л. сладкой паприки","1 ч. л. кумина (зиры)","½ ч. л. хлопьев острого перца","Соль и перец","2 варёных яйца, нарубленные","80 г зелёных оливок, нарубленных"]],["Для смазки",["1 взбитое яйцо"]]],
+st:[["Замесить тесто","Растопите жир в тёплой воде с солью. Понемногу вливайте в муку и месите 5 минут до гладкого мягкого теста. Накройте и оставьте на 30 минут."],["Обжарить овощи","В кастрюле с жиром или маслом томите лук, зелёный лук и перец 15 минут на слабом огне, пока не станут прозрачными и очень мягкими."],["Добавить мясо","Добавьте фарш и готовьте всего 5 минут, пока не изменит цвет. Не передерживайте: мясо дойдёт в духовке и останется сочным."],["Приправить и охладить","Добавьте паприку, кумин, острый перец, соль и перец. Переложите начинку в блюдо и уберите в холодильник минимум на 2 часа (лучше на ночь): жир застынет, и начинка останется сочной."],["Вырезать кружки","Раскатайте тесто толщиной 2–3 мм и вырежьте кружки диаметром 12–13 см."],["Наполнить и защипнуть","В центр положите полную ложку холодной начинки, немного яйца и оливок. Смочите край водой, сложите пополам, прижмите и сделайте «репульге» (защип, загибая край складками) или прижмите вилкой."],["Запечь","Смажьте взбитым яйцом. Выпекайте в разогретой до 220 °C духовке 15–18 минут до золотистого цвета. Дайте постоять 5 минут."]],
+tip:"Жареные: в масле при 170 °C по 3 минуты с каждой стороны. По-северному: добавьте в начинку варёный картофель кубиками."},
+it:{n:"Empanadas di carne",d:"Le empanadas creole al forno: pasta fatta in casa, ripieno succoso di carne con cipolla, uovo sodo e olive, e la chiusura a cordoncino (repulgue) fatta a mano.",
+ing:[["Pasta (o 12 dischi già pronti)",["500 g di farina 0","100 g di grasso di manzo o burro","1 cucchiaino di sale","Circa 250 ml di acqua tiepida"]],["Ripieno",["500 g di macinato di manzo (o fesa tagliata a coltello)","2 cipolle grandi tritate","1 cipollotto tritato","1 peperone rosso tritato","50 g di grasso di manzo o 4 cucchiai d'olio","1 cucchiaio di paprica dolce","1 cucchiaino di cumino","½ cucchiaino di peperoncino in fiocchi","Sale e pepe","2 uova sode tritate","80 g di olive verdi tritate"]],["Per spennellare",["1 uovo sbattuto"]]],
+st:[["Fare la pasta","Sciogli il grasso nell'acqua tiepida con il sale. Versalo poco alla volta sulla farina e impasta 5 minuti fino a ottenere una pasta liscia e morbida. Coprila e lasciala riposare 30 minuti."],["Soffriggere","In una pentola con il grasso o l'olio fai appassire cipolle, cipollotto e peperone 15 minuti a fuoco basso, finché sono trasparenti e morbidissimi."],["Cuocere la carne","Aggiungi la carne e cuocila solo 5 minuti, finché cambia colore. Non cuocerla troppo: finisce in forno e resta succosa."],["Insaporire e raffreddare","Aggiungi paprica, cumino, peperoncino, sale e pepe. Trasferisci il ripieno in un piatto e mettilo in frigo almeno 2 ore (meglio una notte): il grasso si rapprende e il ripieno resta succoso."],["Tagliare i dischi","Stendi la pasta a 2–3 mm e taglia dischi di 12–13 cm di diametro."],["Farcire e chiudere","Metti al centro un cucchiaio colmo di ripieno freddo, un po' di uovo sodo e olive. Inumidisci il bordo con acqua, piega a metà, premi e fai il repulgue (ripiegando il bordo a piccole pieghe) oppure chiudi con una forchetta."],["Infornare","Spennella con l'uovo sbattuto. Cuoci in forno già caldo a 220 °C per 15–18 minuti, finché sono ben dorate. Lasciale riposare 5 minuti."]],
+tip:"Fritte: in olio a 170 °C, 3 minuti per lato. Come nel nord argentino: aggiungi al ripieno patate lesse a cubetti."},
+en:{n:"Beef empanadas",d:"Baked Argentine empanadas: homemade pastry, a juicy beef filling with onion, hard-boiled egg and olives, and the hand-crimped edge (repulgue).",
+ing:[["Pastry (or 12 ready-made discs)",["500 g plain flour","100 g beef dripping or butter","1 tsp salt","About 250 ml warm water"]],["Filling",["500 g lean minced beef (or knife-chopped beef round)","2 large onions, chopped","1 spring onion, chopped","1 red pepper, chopped","50 g beef dripping or 4 tbsp oil","1 tbsp sweet paprika","1 tsp ground cumin","½ tsp chilli flakes","Salt and pepper","2 hard-boiled eggs, chopped","80 g green olives, chopped"]],["Glaze",["1 beaten egg"]]],
+st:[["Make the pastry","Melt the fat in the warm water with the salt. Pour it gradually into the flour and knead for 5 minutes until smooth and soft. Cover and rest for 30 minutes."],["Soften the vegetables","In a pot with the dripping or oil, gently cook the onions, spring onion and pepper over low heat for 15 minutes until translucent and very soft."],["Cook the beef","Add the beef and cook for just 5 minutes, until it changes colour. Don't overcook it: it finishes in the oven and stays juicy."],["Season and chill","Add paprika, cumin, chilli, salt and pepper. Spread the filling on a dish and chill for at least 2 hours (ideally overnight): the fat sets and the filling stays juicy."],["Cut the discs","Roll the pastry to 2–3 mm and cut 12–13 cm discs."],["Fill and seal","Put a heaped spoonful of cold filling in the centre with some egg and olive. Wet the edge with water, fold in half, press and crimp with a repulgue (folding the edge over in small pleats) or seal with a fork."],["Bake","Brush with beaten egg. Bake in a preheated oven at 220 °C for 15–18 minutes until deep golden. Rest for 5 minutes before eating."]],
+tip:"Fried: in oil at 170 °C, 3 minutes per side. Northern style: add diced boiled potato to the filling."}}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let lang="es";try{const v=localStorage.getItem("arg-lang");if(UI[v])lang=v}catch(e){}
+let cur=R.some(r=>r.id===location.hash.slice(1))?location.hash.slice(1):R[0].id;
+const htmlLang={es:"es-AR",ru:"ru",it:"it",en:"en"};
+
+function render(){
+  const u=UI[lang];
+  document.documentElement.lang=htmlLang[lang];
+  $("#brand").textContent=u.brand;$("#h1").textContent=u.h1;$("#lead").textContent=u.lead;$("#foot").textContent=u.foot;
+  document.title=u.h1;
+  $("#langs").innerHTML=LN.map(([k,l])=>`<button data-l="${k}" aria-pressed="${k===lang}">${l}</button>`).join("");
+  $("#tabs").innerHTML=R.map(r=>`<button data-r="${r.id}" aria-current="${r.id===cur}">${esc(r[lang].n.split(" (")[0])}</button>`).join("");
+  const r=R.find(x=>x.id===cur),t=r[lang];
+  const timeTxt=lang==="es"?r.time:r.time.replace("h de frío",lang==="ru"?"ч охлаждения":lang==="it"?"h di frigo":"h chilling").replace(" h "," h ");
+  const servTxt=r.serv.replace("canelones",lang==="ru"?"канелонес":lang==="it"?"cannelloni":lang==="en"?"cannelloni":"canelones");
+  $("#main").innerHTML=`
+  <div class="rhead"><div><h2>${esc(t.n)}</h2><p>${esc(t.d)}</p></div>
+  <div class="meta"><span>⏱ ${esc(u.time)}: ${esc(timeTxt)}</span><span>🍽 ${esc(u.serv)}: ${esc(servTxt)}</span></div></div>
+  <div class="grid">
+    <aside class="ing"><h3>${esc(u.ing)}</h3>
+      ${t.ing.map(([h,items],gi)=>`${h?`<h4>${esc(h)}</h4>`:""}<ul>${items.map((x,i)=>`<li><label><input type="checkbox" id="c-${r.id}-${gi}-${i}"><span>${esc(x)}</span></label></li>`).join("")}</ul>`).join("")}
+      <button class="reset" id="reset">${esc(u.reset)}</button>
+    </aside>
+    <section class="steps"><h3>${esc(u.steps)}</h3>
+      <ol>${t.st.map(([h,p])=>`<li><b>${esc(h)}</b>${esc(p)}</li>`).join("")}</ol>
+      <div class="tip"><strong>💡 ${esc(u.tip)}</strong>${esc(t.tip)}</div>
+    </section>
+  </div>`;
+  const cur_btn=document.querySelector(`[data-r="${cur}"]`);if(cur_btn)cur_btn.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+document.addEventListener("click",e=>{
+  const l=e.target.closest("[data-l]"),rb=e.target.closest("[data-r]");
+  if(l){lang=l.dataset.l;try{localStorage.setItem("arg-lang",lang)}catch(x){}render()}
+  else if(rb){cur=rb.dataset.r;history.replaceState(null,"","#"+cur);render();$("nav.tabs").scrollIntoView({behavior:"smooth"})}
+  else if(e.target.id==="reset"){document.querySelectorAll(".ing input").forEach(c=>c.checked=false)}
+});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(R.some(r=>r.id===h)){cur=h;render()}});
+render();
+}
+</script>
+</body>
+</html>
