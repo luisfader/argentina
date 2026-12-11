@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recetas de cocina argentina</title>
-<meta name="claude:search" content="Recetario de cocina argentina en cuatro idiomas: español rioplatense, ruso, italiano e inglés. Instrucciones paso a paso con cantidades y temperaturas para milanesas, papas fritas, puré, pastel de papa, canelones, tallarines con tuco y empanadas. Se elige el idioma y la receta, y se pueden tildar los ingredientes. Estilo celeste y blanco con un sol dorado.">
+<meta name="claude:search" content="Recetario de cocina argentina en cuatro idiomas: español rioplatense, ruso, italiano e inglés. Instrucciones paso a paso con cantidades y temperaturas para milanesas, papas fritas, puré, pastel de papa, canelones, tallarines con tuco y empanadas, y bebidas: mate, tereré, submarino, licuado, y tragos para mayores de 18 como fernet con coca, clericó y Gancia batido. Se elige el idioma y la receta, y se pueden tildar los ingredientes. Estilo celeste y blanco con un sol dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -79,7 +79,30 @@ nav button[aria-current=true]{background:var(--gold);border-color:var(--gold);co
   </div>
   <div class="stripe"></div>
 </header>
-<nav class="tabs" aria-label="Recetas"><div class="scroll" id="tabs"></div></nav>
+<style>
+.secs{display:flex;gap:8px;padding:12px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
+.secs button{flex:1 1 0;max-width:240px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px}
+.secs button[aria-pressed=true]{background:var(--cel);border-color:var(--cel);color:light-dark(#0d2236,#fff)}
+.grp{flex:none;align-self:center;font-size:13px;font-weight:800;color:var(--mut);padding:0 2px 0 6px;white-space:nowrap}
+.grp.alc{color:light-dark(#a3261b,#ff9b8f);border-left:2px solid var(--line);padding-left:12px;margin-left:4px}
+.resp{margin:14px 0 0;font-size:14px;color:var(--mut)}
+.gate{position:fixed;inset:0;z-index:20;background:rgba(10,25,40,.6);display:grid;place-items:center;padding:16px}
+.gate[hidden]{display:none}
+.gbox{background:var(--bg);color:var(--ink);border-radius:22px;padding:28px 24px;max-width:420px;width:100%;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.35);border-top:8px solid var(--cel)}
+.g18{display:inline-grid;place-items:center;width:72px;height:72px;border-radius:50%;background:var(--gold);color:#2a1a00;font:26px "Alfa Slab One",serif;margin-bottom:12px}
+.gbox h3{font-size:26px;margin-bottom:8px}
+.gbox p{margin:0 0 18px;color:var(--mut)}
+.gbtn{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.gbtn button{min-height:48px;padding:0 20px;border-radius:12px;border:2px solid var(--cel);background:var(--bg);font-weight:800;font-size:16px}
+.gbtn button.pri{background:var(--cel);color:light-dark(#0d2236,#fff)}
+.gate .d2,.gate.deny .d1{display:none}.gate.deny .d2{display:block}
+</style>
+<nav class="tabs" aria-label="Recetas"><div class="secs" id="secs"></div><div class="scroll" id="tabs"></div></nav>
+<div class="gate" id="gate" hidden><div class="gbox" role="dialog" aria-modal="true" aria-labelledby="gq">
+  <div class="g18">18+</div>
+  <div class="d1"><h3 id="gq"></h3><p id="gp"></p><div class="gbtn"><button class="pri" id="gy"></button><button id="gn"></button></div></div>
+  <div class="d2"><p id="gd"></p><div class="gbtn"><button class="pri" id="gb"></button></div></div>
+</div></div>
 
 <style>
 main{padding-block:clamp(24px,4vw,48px)}
@@ -246,8 +269,145 @@ tip:"Fritte: in olio a 170 °C, 3 minuti per lato. Come nel nord argentino: aggi
 en:{n:"Beef empanadas",d:"Baked Argentine empanadas: homemade pastry, a juicy beef filling with onion, hard-boiled egg and olives, and the hand-crimped edge (repulgue).",
 ing:[["Pastry (or 12 ready-made discs)",["500 g plain flour","100 g beef dripping or butter","1 tsp salt","About 250 ml warm water"]],["Filling",["500 g lean minced beef (or knife-chopped beef round)","2 large onions, chopped","1 spring onion, chopped","1 red pepper, chopped","50 g beef dripping or 4 tbsp oil","1 tbsp sweet paprika","1 tsp ground cumin","½ tsp chilli flakes","Salt and pepper","2 hard-boiled eggs, chopped","80 g green olives, chopped"]],["Glaze",["1 beaten egg"]]],
 st:[["Make the pastry","Melt the fat in the warm water with the salt. Pour it gradually into the flour and knead for 5 minutes until smooth and soft. Cover and rest for 30 minutes."],["Soften the vegetables","In a pot with the dripping or oil, gently cook the onions, spring onion and pepper over low heat for 15 minutes until translucent and very soft."],["Cook the beef","Add the beef and cook for just 5 minutes, until it changes colour. Don't overcook it: it finishes in the oven and stays juicy."],["Season and chill","Add paprika, cumin, chilli, salt and pepper. Spread the filling on a dish and chill for at least 2 hours (ideally overnight): the fat sets and the filling stays juicy."],["Cut the discs","Roll the pastry to 2–3 mm and cut 12–13 cm discs."],["Fill and seal","Put a heaped spoonful of cold filling in the centre with some egg and olive. Wet the edge with water, fold in half, press and crimp with a repulgue (folding the edge over in small pleats) or seal with a fork."],["Bake","Brush with beaten egg. Bake in a preheated oven at 220 °C for 15–18 minutes until deep golden. Rest for 5 minutes before eating."]],
-tip:"Fried: in oil at 170 °C, 3 minutes per side. Northern style: add diced boiled potato to the filling."}}
+tip:"Fried: in oil at 170 °C, 3 minutes per side. Northern style: add diced boiled potato to the filling."}},
+
+/* ---------- BEBIDAS SIN ALCOHOL ---------- */
+{id:"mate",cat:"soft",time:"10 min",serv:"2–6",
+es:{n:"Mate",d:"La infusión nacional: yerba mate cebada con agua caliente en calabaza y bombilla, que se comparte en ronda.",
+ing:[["",["Yerba mate (hasta ¾ del mate)","1 litro de agua","Un mate (calabaza o recipiente) y una bombilla","Termo","Azúcar o miel (opcional, para el mate dulce)"]]],
+st:[["Calentar el agua","Calentá el agua a 70–80 °C, sin que hierva: cuando aparecen burbujitas en el fondo de la pava, apagá. El agua hirviendo quema la yerba y el mate queda amargo y se lava enseguida. Pasala al termo."],["Cargar la yerba","Llená el mate con yerba hasta ¾ de su capacidad."],["Sacar el polvo","Tapá la boca del mate con la palma, dalo vuelta y sacudilo unos segundos. Así el polvo fino queda en la mano y no tapa la bombilla."],["Formar la montañita","Inclinalo para que la yerba quede de un lado, como una montaña, y del otro se forme un hueco."],["Humedecer","Echá un chorrito de agua tibia o fría en el hueco y esperá 1 minuto a que la yerba la absorba. Esto la protege del calor."],["Poner la bombilla","Tapá la boca de la bombilla con el pulgar y clavala en el hueco, apoyada contra el fondo. Una vez puesta, no se mueve."],["Cebar y compartir","Echá agua caliente despacio en el hueco, junto a la bombilla, sin mojar la cima de la montañita. El cebador toma el primero (el más amargo) y después ceba y pasa a cada uno, siempre en el mismo orden."]],
+tip:"Decir «gracias» al devolver el mate significa que no querés más. Cuando el mate pierde sabor («está lavado», después de 15–20 cebadas), se cambia la yerba."},
+ru:{n:"Мате",d:"Национальный напиток: йерба мате, заваренная горячей водой в калебасе и выпиваемая через бомбилью по кругу.",
+ing:[["",["Йерба мате (до ¾ калебаса)","1 л воды","Калебас (сосуд) и бомбилья (трубочка)","Термос","Сахар или мёд (по желанию, для сладкого мате)"]]],
+st:[["Нагреть воду","Нагрейте воду до 70–80 °C, не доводя до кипения: как только на дне чайника появятся пузырьки, выключите. Кипяток обжигает йербу — мате становится горьким и быстро выдыхается. Перелейте в термос."],["Насыпать йербу","Наполните калебас йербой на ¾."],["Убрать пыль","Закройте горлышко ладонью, переверните и встряхните несколько секунд: мелкая пыль останется на ладони и не забьёт бомбилью."],["Сделать «горку»","Наклоните калебас, чтобы йерба легла горкой с одной стороны, а с другой образовалась ямка."],["Увлажнить","Налейте в ямку немного тёплой или холодной воды и подождите 1 минуту, пока йерба впитает её. Это защитит её от жара."],["Вставить бомбилью","Закройте верхнее отверстие бомбильи большим пальцем и воткните её в ямку до дна. После этого её не двигают."],["Заливать и передавать","Медленно лейте горячую воду в ямку рядом с бомбильей, не смачивая вершину горки. Первый, самый горький мате пьёт тот, кто заваривает (себадор), а потом заливает и передаёт каждому по кругу, всегда в одном порядке."]],
+tip:"Сказать «спасибо», возвращая мате, означает, что вы больше не хотите. Когда вкус уходит (после 15–20 заливок), йербу меняют."},
+it:{n:"Mate",d:"L'infusione nazionale: yerba mate con acqua calda nella zucca, bevuta con la bombilla e condivisa in giro.",
+ing:[["",["Yerba mate (fino a ¾ del mate)","1 litro d'acqua","Un mate (zucca o recipiente) e una bombilla","Thermos","Zucchero o miele (facoltativo, per il mate dolce)"]]],
+st:[["Scaldare l'acqua","Scalda l'acqua a 70–80 °C senza farla bollire: quando compaiono le bollicine sul fondo, spegni. L'acqua bollente brucia la yerba e il mate diventa amaro e si slava subito. Versala nel thermos."],["Caricare la yerba","Riempi il mate di yerba fino a ¾."],["Togliere la polvere","Copri l'apertura con il palmo, capovolgilo e scuotilo qualche secondo: la polvere fine resta sulla mano e non ottura la bombilla."],["Fare la montagnetta","Inclinalo perché la yerba resti da un lato a montagnetta e dall'altro si formi un incavo."],["Inumidire","Versa un goccio d'acqua tiepida o fredda nell'incavo e aspetta 1 minuto che la yerba l'assorba. Così la proteggi dal calore."],["Mettere la bombilla","Chiudi la punta della bombilla con il pollice e infilala nell'incavo fino al fondo. Una volta messa, non si muove."],["Versare e condividere","Versa l'acqua calda piano nell'incavo, vicino alla bombilla, senza bagnare la cima. Il primo, il più amaro, lo beve chi prepara (il cebador), che poi versa e passa il mate a ognuno, sempre nello stesso ordine."]],
+tip:"Dire «grazie» restituendo il mate significa che non ne vuoi più. Quando il mate perde sapore (dopo 15–20 giri) si cambia la yerba."},
+en:{n:"Mate",d:"Argentina's national drink: yerba mate brewed with hot water in a gourd, sipped through a bombilla and shared in a circle.",
+ing:[["",["Yerba mate (up to ¾ of the gourd)","1 litre water","A mate gourd (or cup) and a bombilla (metal straw)","Thermos flask","Sugar or honey (optional, for sweet mate)"]]],
+st:[["Heat the water","Heat the water to 70–80 °C without boiling: turn it off when small bubbles appear on the bottom. Boiling water scalds the yerba, making it bitter and quickly washed out. Pour it into the thermos."],["Fill with yerba","Fill the gourd ¾ full with yerba."],["Remove the dust","Cover the opening with your palm, turn it upside down and shake for a few seconds: the fine dust stays on your hand and won't clog the bombilla."],["Make the slope","Tilt the gourd so the yerba settles on one side like a hill, leaving a hollow on the other."],["Moisten","Pour a splash of lukewarm or cold water into the hollow and wait 1 minute for the yerba to absorb it. This protects it from the heat."],["Insert the bombilla","Cover the top of the bombilla with your thumb and push it into the hollow, down to the bottom. Once in, don't move it."],["Pour and share","Pour hot water slowly into the hollow, next to the bombilla, keeping the top of the hill dry. The person serving (the cebador) drinks the first, most bitter one, then refills and passes it to each person in turn, always in the same order."]],
+tip:"Saying «thank you» when you hand the mate back means you don't want any more. When it loses flavour (after 15–20 refills), change the yerba."}},
+
+{id:"terere",cat:"soft",time:"10 min",serv:"2–6",
+es:{n:"Tereré",d:"El mate frío del verano, típico del noreste: yerba con agua helada o jugo, hierbas frescas y mucho hielo.",
+ing:[["",["Yerba mate (hasta ⅔ del vaso o guampa)","1 litro de agua bien fría o jugo de naranja o pomelo","Hielo","1 puñado de hojas de menta, cedrón o burrito","Un vaso o guampa y una bombilla","1 jarra o termo frío"]]],
+st:[["Preparar el líquido","En una jarra, poné el agua o el jugo con mucho hielo y las hojas de menta (o cedrón), apenas machacadas con una cuchara para que suelten aroma. Dejá 10 minutos en la heladera."],["Cargar la yerba","Llená el vaso con yerba hasta ⅔ y sacudí el polvo como en el mate."],["Poner la bombilla","Clavá la bombilla hasta el fondo, apoyada contra la pared."],["Cebar","Echá el líquido helado hasta cubrir la yerba. Tomá todo y volvé a cebar, pasando en ronda igual que el mate."]],
+tip:"Con jugo de naranja o pomelo queda dulce y refrescante; con agua y hierbas, más amargo y tradicional."},
+ru:{n:"Тэрэрэ",d:"Холодный летний мате, типичный для северо-востока: йерба с ледяной водой или соком, свежими травами и большим количеством льда.",
+ing:[["",["Йерба мате (до ⅔ стакана или гуампы)","1 л очень холодной воды или апельсинового/грейпфрутового сока","Лёд","Пучок мяты, вербены лимонной или другой свежей травы","Стакан (гуампа) и бомбилья","Кувшин или холодный термос"]]],
+st:[["Приготовить жидкость","В кувшин налейте воду или сок, добавьте много льда и листья мяты (или вербены), слегка размяв их ложкой, чтобы отдали аромат. Поставьте на 10 минут в холодильник."],["Насыпать йербу","Наполните стакан йербой на ⅔ и вытряхните пыль, как для мате."],["Вставить бомбилью","Воткните бомбилью до дна, прислонив к стенке."],["Заливать","Залейте ледяную жидкость, чтобы покрыть йербу. Выпейте всё и залейте снова, передавая по кругу, как мате."]],
+tip:"С апельсиновым или грейпфрутовым соком получается сладко и освежающе; с водой и травами — горче и традиционнее."},
+it:{n:"Tereré",d:"Il mate freddo dell'estate, tipico del nord-est: yerba con acqua ghiacciata o succo, erbe fresche e tanto ghiaccio.",
+ing:[["",["Yerba mate (fino a ⅔ del bicchiere o guampa)","1 litro d'acqua ghiacciata o succo d'arancia o pompelmo","Ghiaccio","1 manciata di foglie di menta o cedrina","Un bicchiere o guampa e una bombilla","1 brocca o thermos freddo"]]],
+st:[["Preparare il liquido","In una brocca metti l'acqua o il succo con molto ghiaccio e le foglie di menta (o cedrina) appena pestate con un cucchiaio per sprigionare l'aroma. Lascia 10 minuti in frigo."],["Caricare la yerba","Riempi il bicchiere di yerba fino a ⅔ e scuoti via la polvere come per il mate."],["Mettere la bombilla","Infila la bombilla fino al fondo, appoggiata alla parete."],["Versare","Versa il liquido ghiacciato fino a coprire la yerba. Bevi tutto e versa di nuovo, passando in giro come il mate."]],
+tip:"Con succo d'arancia o pompelmo è dolce e rinfrescante; con acqua ed erbe è più amaro e tradizionale."},
+en:{n:"Tereré",d:"Summer's cold mate, typical of the north-east: yerba with iced water or juice, fresh herbs and plenty of ice.",
+ing:[["",["Yerba mate (up to ⅔ of the cup or guampa)","1 litre ice-cold water or orange or grapefruit juice","Ice","1 handful of mint or lemon verbena leaves","A cup or guampa and a bombilla","1 jug or cold thermos"]]],
+st:[["Prepare the liquid","In a jug, combine the water or juice with lots of ice and the mint (or verbena) leaves, lightly crushed with a spoon to release their aroma. Chill for 10 minutes."],["Fill with yerba","Fill the cup ⅔ with yerba and shake out the dust as for mate."],["Insert the bombilla","Push the bombilla down to the bottom, against the side."],["Pour","Pour the iced liquid to cover the yerba. Drink it all and refill, passing it round just like mate."]],
+tip:"With orange or grapefruit juice it's sweet and refreshing; with water and herbs it's more bitter and traditional."}},
+
+{id:"submarino",cat:"soft",time:"5 min",serv:"1",
+es:{n:"Submarino",d:"Leche bien caliente con una barrita de chocolate que se «sumerge» y se derrite en el vaso. El clásico de las tardes de invierno.",
+ing:[["",["250 ml de leche entera","1 barrita de chocolate semiamargo para taza (25–30 g)","1 cucharadita de azúcar (opcional)","1 gota de esencia de vainilla (opcional)"]]],
+st:[["Calentar la leche","Calentá la leche hasta que esté a punto de hervir (unos 85 °C), sin dejar que suba."],["Servir","Serví la leche en un vaso alto de vidrio, así se ve el «submarino»."],["Sumergir","Sumergí la barrita de chocolate y esperá 30 segundos a que se ablande."],["Revolver","Revolvé con una cucharita hasta que el chocolate se derrita por completo. Endulzá a gusto."]],
+tip:"Acompañalo con medialunas o churros."},
+ru:{n:"Субмарино",d:"Очень горячее молоко с плиткой шоколада, которую «погружают» и растапливают прямо в стакане. Классика зимнего полдника.",
+ing:[["",["250 мл цельного молока","1 плитка горького шоколада для напитка (25–30 г)","1 ч. л. сахара (по желанию)","1 капля ванильного экстракта (по желанию)"]]],
+st:[["Нагреть молоко","Нагрейте молоко почти до кипения (около 85 °C), не давая ему убежать."],["Налить","Налейте молоко в высокий стеклянный стакан — так видно «подводную лодку»."],["Погрузить","Опустите плитку шоколада и подождите 30 секунд, пока она размягчится."],["Размешать","Размешивайте ложечкой, пока шоколад полностью не растает. Подсластите по вкусу."]],
+tip:"Подавайте с круассанами (медиалунас) или чуррос."},
+it:{n:"Submarino",d:"Latte bollente con una barretta di cioccolato che si «immerge» e si scioglie nel bicchiere. Il classico dei pomeriggi d'inverno.",
+ing:[["",["250 ml di latte intero","1 barretta di cioccolato fondente da sciogliere (25–30 g)","1 cucchiaino di zucchero (facoltativo)","1 goccia di estratto di vaniglia (facoltativo)"]]],
+st:[["Scaldare il latte","Scalda il latte fin quasi a bollore (circa 85 °C), senza farlo traboccare."],["Versare","Versalo in un bicchiere alto di vetro, così si vede il «sottomarino»."],["Immergere","Immergi la barretta di cioccolato e aspetta 30 secondi che si ammorbidisca."],["Mescolare","Mescola con un cucchiaino finché il cioccolato si è sciolto del tutto. Zucchera a piacere."]],
+tip:"Accompagnalo con medialunas (cornetti) o churros."},
+en:{n:"Submarino",d:"Piping-hot milk with a bar of chocolate that you «submerge» and melt in the glass. The classic winter afternoon drink.",
+ing:[["",["250 ml whole milk","1 dark chocolate bar for drinking (25–30 g)","1 tsp sugar (optional)","1 drop vanilla extract (optional)"]]],
+st:[["Heat the milk","Heat the milk until just below boiling (about 85 °C), without letting it boil over."],["Pour","Pour it into a tall glass, so the «submarine» is visible."],["Submerge","Drop in the chocolate bar and wait 30 seconds for it to soften."],["Stir","Stir with a teaspoon until the chocolate has completely melted. Sweeten to taste."]],
+tip:"Serve with medialunas (croissants) or churros."}},
+
+{id:"licuado",cat:"soft",time:"5 min",serv:"2",
+es:{n:"Licuado de banana",d:"Banana, leche fría y un toque de vainilla, licuados hasta quedar espumosos. La merienda de siempre.",
+ing:[["",["2 bananas maduras","400 ml de leche fría","2 cucharadas de azúcar o miel","4 cubitos de hielo","½ cucharadita de esencia de vainilla (opcional)"]]],
+st:[["Trozar","Pelá las bananas y cortalas en rodajas."],["Licuar","Poné todo en la licuadora y licuá 1 minuto a máxima velocidad, hasta que esté liso y espumoso."],["Servir enseguida","Servilo en el momento: la banana se oxida y el licuado se pone oscuro si espera."]],
+tip:"Con agua en vez de leche queda más liviano; con frutillas o durazno también es un clásico."},
+ru:{n:"Банановый коктейль (licuado)",d:"Банан, холодное молоко и капля ванили, взбитые в блендере до пены. Любимый полдник.",
+ing:[["",["2 спелых банана","400 мл холодного молока","2 ст. л. сахара или мёда","4 кубика льда","½ ч. л. ванильного экстракта (по желанию)"]]],
+st:[["Нарезать","Очистите бананы и нарежьте кружочками."],["Взбить","Сложите всё в блендер и взбивайте 1 минуту на максимальной скорости до гладкости и пены."],["Сразу подать","Подавайте сразу: банан окисляется, и коктейль темнеет, если постоит."]],
+tip:"На воде вместо молока — легче; с клубникой или персиком — тоже классика."},
+it:{n:"Frullato di banana (licuado)",d:"Banana, latte freddo e un tocco di vaniglia, frullati fino a diventare spumosi. La merenda di sempre.",
+ing:[["",["2 banane mature","400 ml di latte freddo","2 cucchiai di zucchero o miele","4 cubetti di ghiaccio","½ cucchiaino di estratto di vaniglia (facoltativo)"]]],
+st:[["Tagliare","Sbuccia le banane e tagliale a rondelle."],["Frullare","Metti tutto nel frullatore e frulla 1 minuto alla massima velocità, finché è liscio e spumoso."],["Servire subito","Servilo subito: la banana si ossida e il frullato scurisce se aspetta."]],
+tip:"Con acqua invece del latte è più leggero; anche con fragole o pesca è un classico."},
+en:{n:"Banana licuado (smoothie)",d:"Banana, cold milk and a touch of vanilla, blended until frothy. The all-time afternoon snack.",
+ing:[["",["2 ripe bananas","400 ml cold milk","2 tbsp sugar or honey","4 ice cubes","½ tsp vanilla extract (optional)"]]],
+st:[["Slice","Peel the bananas and slice them."],["Blend","Put everything in the blender and blend on full speed for 1 minute until smooth and frothy."],["Serve at once","Serve straight away: banana oxidises and the drink darkens if it sits."]],
+tip:"Made with water instead of milk it's lighter; strawberry or peach licuados are classics too."}},
+
+/* ---------- BEBIDAS ALCOHÓLICAS (+18) ---------- */
+{id:"fernet",cat:"alc",time:"3 min",serv:"1",
+es:{n:"Fernet con coca",d:"El trago más argentino, nacido en Córdoba: fernet, cola y mucho hielo, con la espuma justa.",
+ing:[["",["70 ml de fernet (30 %)","210 ml de gaseosa cola bien fría (70 %)","Hielo (vaso lleno)"]]],
+st:[["Llenar de hielo","Llená un vaso alto de hielo hasta el borde."],["Servir el fernet","Echá el fernet: más o menos un tercio del vaso."],["Agregar la cola","Inclinà el vaso y serví la cola despacio por la pared, para que no se haga demasiada espuma."],["Esperar y completar","Esperá unos segundos a que baje la espuma y completá con cola. Revolvé apenas, una sola vez, con una cuchara larga."]],
+tip:"La proporción clásica es 30/70; para un fernet más suave, 20/80. Si la espuma desborda, la cola está tibia: usala bien fría."},
+ru:{n:"Фернет с колой",d:"Самый аргентинский коктейль, родом из Кордовы: фернет, кола и много льда, с правильной пенкой.",
+ing:[["",["70 мл фернета (30 %)","210 мл очень холодной колы (70 %)","Лёд (полный стакан)"]]],
+st:[["Наполнить льдом","Наполните высокий стакан льдом до краёв."],["Налить фернет","Налейте фернет — примерно треть стакана."],["Добавить колу","Наклоните стакан и медленно лейте колу по стенке, чтобы не было слишком много пены."],["Подождать и долить","Подождите несколько секунд, пока осядет пена, и долейте колу. Один раз слегка перемешайте длинной ложкой."]],
+tip:"Классическая пропорция 30/70, мягче — 20/80. Если пена переливается, значит кола тёплая: берите хорошо охлаждённую."},
+it:{n:"Fernet con cola",d:"Il drink più argentino, nato a Córdoba: fernet, cola e tanto ghiaccio, con la schiuma giusta.",
+ing:[["",["70 ml di fernet (30 %)","210 ml di cola ben fredda (70 %)","Ghiaccio (bicchiere pieno)"]]],
+st:[["Riempire di ghiaccio","Riempi un bicchiere alto di ghiaccio fino all'orlo."],["Versare il fernet","Versa il fernet: circa un terzo del bicchiere."],["Aggiungere la cola","Inclina il bicchiere e versa la cola piano lungo la parete, così non fa troppa schiuma."],["Aspettare e completare","Aspetta qualche secondo che la schiuma scenda e completa con la cola. Mescola appena, una volta sola, con un cucchiaio lungo."]],
+tip:"La proporzione classica è 30/70; più leggero, 20/80. Se la schiuma trabocca, la cola è tiepida: usala ben fredda."},
+en:{n:"Fernet and cola",d:"Argentina's signature drink, born in Córdoba: fernet, cola and plenty of ice, with just the right foam.",
+ing:[["",["70 ml fernet (30 %)","210 ml well-chilled cola (70 %)","Ice (a full glass)"]]],
+st:[["Fill with ice","Fill a tall glass to the brim with ice."],["Pour the fernet","Pour in the fernet: about a third of the glass."],["Add the cola","Tilt the glass and pour the cola slowly down the side so it doesn't foam too much."],["Wait and top up","Wait a few seconds for the foam to settle, then top up with cola. Stir gently, just once, with a long spoon."]],
+tip:"The classic ratio is 30/70; for a lighter drink, 20/80. If the foam overflows, the cola is too warm: use it well chilled."}},
+
+{id:"clerico",cat:"alc",time:"20 min + 1 h 30 min",serv:"8",
+es:{n:"Clericó",d:"La jarra de las fiestas de verano y de Año Nuevo: vino blanco helado con fruta fresca picada.",
+ing:[["",["1 botella de vino blanco frío (750 ml)","2 manzanas","2 naranjas (una en cubitos y el jugo de la otra)","2 duraznos","200 g de frutillas","1 banana","4 cucharadas de azúcar","250 ml de soda o gaseosa lima-limón","Hielo"]]],
+st:[["Picar la fruta","Lavá la fruta y cortala en cubitos de 1 cm (la manzana y el durazno, con cáscara). Dejá la banana para el final."],["Macerar","Poné la fruta en una jarra grande con el azúcar y el jugo de naranja. Mezclá y dejá macerar 30 minutos."],["Agregar el vino","Volcá el vino blanco, revolvé y llevá a la heladera al menos 1 hora."],["Terminar y servir","Justo antes de servir, sumá la banana en rodajas, la soda y el hielo. Serví en vasos con una cuchara para comer la fruta."]],
+tip:"Con vino rosado o un espumante en vez de soda queda más festivo."},
+ru:{n:"Клерико",d:"Кувшин для летних праздников и Нового года: ледяное белое вино со свежими фруктами кубиками.",
+ing:[["",["1 бутылка охлаждённого белого вина (750 мл)","2 яблока","2 апельсина (один кубиками, из другого сок)","2 персика","200 г клубники","1 банан","4 ст. л. сахара","250 мл газированной воды или лимонада лайм-лимон","Лёд"]]],
+st:[["Нарезать фрукты","Вымойте фрукты и нарежьте кубиками по 1 см (яблоко и персик — с кожурой). Банан оставьте на конец."],["Настоять","Сложите фрукты в большой кувшин с сахаром и апельсиновым соком. Перемешайте и оставьте на 30 минут."],["Добавить вино","Влейте белое вино, перемешайте и поставьте в холодильник минимум на 1 час."],["Завершить и подать","Перед подачей добавьте банан кружочками, газировку и лёд. Подавайте в стаканах с ложкой для фруктов."]],
+tip:"С розовым вином или игристым вместо газировки получается праздничнее."},
+it:{n:"Clericó",d:"La caraffa delle feste d'estate e di Capodanno: vino bianco ghiacciato con frutta fresca a cubetti.",
+ing:[["",["1 bottiglia di vino bianco freddo (750 ml)","2 mele","2 arance (una a cubetti e il succo dell'altra)","2 pesche","200 g di fragole","1 banana","4 cucchiai di zucchero","250 ml di acqua frizzante o gazzosa al limone","Ghiaccio"]]],
+st:[["Tagliare la frutta","Lava la frutta e tagliala a cubetti di 1 cm (mela e pesca con la buccia). Tieni la banana per la fine."],["Macerare","Metti la frutta in una caraffa grande con lo zucchero e il succo d'arancia. Mescola e lascia macerare 30 minuti."],["Aggiungere il vino","Versa il vino bianco, mescola e metti in frigo almeno 1 ora."],["Finire e servire","Subito prima di servire aggiungi la banana a rondelle, l'acqua frizzante e il ghiaccio. Servi nei bicchieri con un cucchiaino per mangiare la frutta."]],
+tip:"Con vino rosato o uno spumante al posto della gazzosa è ancora più festoso."},
+en:{n:"Clericó",d:"The jug for summer parties and New Year's Eve: iced white wine with fresh diced fruit.",
+ing:[["",["1 bottle chilled white wine (750 ml)","2 apples","2 oranges (one diced, the other juiced)","2 peaches","200 g strawberries","1 banana","4 tbsp sugar","250 ml soda water or lemon-lime soda","Ice"]]],
+st:[["Dice the fruit","Wash the fruit and cut into 1 cm cubes (apple and peach with the skin on). Save the banana for the end."],["Macerate","Put the fruit in a large jug with the sugar and orange juice. Stir and leave for 30 minutes."],["Add the wine","Pour in the white wine, stir and chill for at least 1 hour."],["Finish and serve","Just before serving, add the sliced banana, the soda and ice. Serve in glasses with a spoon for the fruit."]],
+tip:"Use rosé, or sparkling wine instead of soda, for an even more festive jug."}},
+
+{id:"gancia",cat:"alc",time:"5 min",serv:"1",
+es:{n:"Gancia batido",d:"Aperitivo bien argentino: Gancia, limón y azúcar batidos con hielo hasta hacer espuma.",
+ing:[["",["60 ml de Gancia (aperitivo americano)","30 ml de jugo de limón recién exprimido (1 limón)","2 cucharaditas de azúcar","Hielo","60 ml de soda o gaseosa lima-limón (opcional)","1 rodaja de limón"]]],
+st:[["Cargar la coctelera","Poné en una coctelera (o un frasco con tapa) bastante hielo, el Gancia, el jugo de limón y el azúcar."],["Batir","Cerrá bien y batí fuerte 15 segundos, hasta que esté frío y espumoso."],["Servir","Colalo en un vaso con hielo nuevo."],["Completar","Si querés, completá con soda o lima-limón y decorá con la rodaja de limón."]],
+tip:"El azúcar se disuelve mejor si primero lo mezclás con el jugo de limón."},
+ru:{n:"Ганча батидо",d:"Очень аргентинский аперитив: Ганча, лимон и сахар, взбитые со льдом до пены.",
+ing:[["",["60 мл Gancia (аперитив «американо»)","30 мл свежевыжатого лимонного сока (1 лимон)","2 ч. л. сахара","Лёд","60 мл газированной воды или лимонада лайм-лимон (по желанию)","1 кружок лимона"]]],
+st:[["Заполнить шейкер","Положите в шейкер (или банку с крышкой) побольше льда, налейте Ганчу, лимонный сок и добавьте сахар."],["Взбить","Плотно закройте и энергично встряхивайте 15 секунд, пока не станет холодно и пенно."],["Подать","Процедите в стакан со свежим льдом."],["Долить","По желанию долейте газировку или лимонад и украсьте кружком лимона."]],
+tip:"Сахар лучше растворяется, если сначала смешать его с лимонным соком."},
+it:{n:"Gancia batido",d:"Aperitivo argentinissimo: Gancia, limone e zucchero shakerati con ghiaccio fino a fare schiuma.",
+ing:[["",["60 ml di Gancia (aperitivo americano)","30 ml di succo di limone appena spremuto (1 limone)","2 cucchiaini di zucchero","Ghiaccio","60 ml di soda o gazzosa al limone (facoltativo)","1 fetta di limone"]]],
+st:[["Riempire lo shaker","Metti in uno shaker (o un barattolo con coperchio) abbondante ghiaccio, il Gancia, il succo di limone e lo zucchero."],["Shakerare","Chiudi bene e agita con forza per 15 secondi, finché è freddo e spumoso."],["Servire","Filtralo in un bicchiere con ghiaccio nuovo."],["Completare","Se vuoi, completa con soda o gazzosa e decora con la fetta di limone."]],
+tip:"Lo zucchero si scioglie meglio se prima lo mescoli con il succo di limone."},
+en:{n:"Gancia batido",d:"A very Argentine aperitif: Gancia, lemon and sugar shaken with ice until frothy.",
+ing:[["",["60 ml Gancia (americano aperitif)","30 ml freshly squeezed lemon juice (1 lemon)","2 tsp sugar","Ice","60 ml soda water or lemon-lime soda (optional)","1 lemon slice"]]],
+st:[["Load the shaker","Put plenty of ice, the Gancia, lemon juice and sugar into a cocktail shaker (or a jar with a lid)."],["Shake","Close tightly and shake hard for 15 seconds until cold and frothy."],["Serve","Strain into a glass with fresh ice."],["Top up","If you like, top up with soda and garnish with the lemon slice."]],
+tip:"The sugar dissolves better if you stir it into the lemon juice first."}}
 ];
+R.forEach(r=>{if(!r.cat)r.cat="food"});
+const UX={
+es:{food:"Comidas",drinks:"Bebidas",soft:"Sin alcohol",alc:"Alcohólicas",q:"¿Tenés más de 18 años?",qp:"Esta sección tiene recetas de bebidas alcohólicas, solo para mayores de 18 años.",yes:"Sí, soy mayor de 18",no:"No",den:"Lo sentimos: esta sección es solo para mayores de 18 años. Te esperan las bebidas sin alcohol.",ok:"Volver",resp:"Bebé con moderación. Prohibida su venta a menores de 18 años. Si tomás, no manejes."},
+ru:{food:"Блюда",drinks:"Напитки",soft:"Безалкогольные",alc:"Алкогольные",q:"Вам уже исполнилось 18 лет?",qp:"В этом разделе рецепты алкогольных напитков — только для лиц старше 18 лет.",yes:"Да, мне больше 18",no:"Нет",den:"Извините, этот раздел только для лиц старше 18 лет. Попробуйте безалкогольные напитки.",ok:"Назад",resp:"Пейте умеренно. Не для лиц младше 18 лет. Выпили — не садитесь за руль."},
+it:{food:"Piatti",drinks:"Bevande",soft:"Analcoliche",alc:"Alcoliche",q:"Hai più di 18 anni?",qp:"Questa sezione contiene ricette di bevande alcoliche, riservate ai maggiori di 18 anni.",yes:"Sì, ho più di 18 anni",no:"No",den:"Ci dispiace: questa sezione è riservata ai maggiori di 18 anni. Ti aspettano le bevande analcoliche.",ok:"Torna indietro",resp:"Bevi responsabilmente. Vietato ai minori di 18 anni. Se bevi, non guidare."},
+en:{food:"Food",drinks:"Drinks",soft:"Non-alcoholic",alc:"Alcoholic",q:"Are you over 18?",qp:"This section has alcoholic drink recipes, for people over 18 only.",yes:"Yes, I'm over 18",no:"No",den:"Sorry: this section is for people over 18 only. Try the non-alcoholic drinks instead.",ok:"Go back",resp:"Drink responsibly. Not for anyone under 18. Don't drink and drive."}
+};
+let adult=false;try{adult=localStorage.getItem("arg-18")==="1"}catch(e){}
+let pending=null;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -261,8 +421,13 @@ function render(){
   $("#brand").textContent=u.brand;$("#h1").textContent=u.h1;$("#lead").textContent=u.lead;$("#foot").textContent=u.foot;
   document.title=u.h1;
   $("#langs").innerHTML=LN.map(([k,l])=>`<button data-l="${k}" aria-pressed="${k===lang}">${l}</button>`).join("");
-  $("#tabs").innerHTML=R.map(r=>`<button data-r="${r.id}" aria-current="${r.id===cur}">${esc(r[lang].n.split(" (")[0])}</button>`).join("");
-  const r=R.find(x=>x.id===cur),t=r[lang];
+  const x=UX[lang],r=R.find(q=>q.id===cur),t=r[lang],drk=r.cat!=="food";
+  const chip=q=>`<button data-r="${q.id}" aria-current="${q.id===cur}">${q.cat==="alc"&&!adult?"🔒 ":""}${esc(q[lang].n.split(" (")[0])}</button>`;
+  $("#secs").innerHTML=`<button data-s="food" aria-pressed="${!drk}">🍽 ${esc(x.food)}</button><button data-s="drinks" aria-pressed="${drk}">🥤 ${esc(x.drinks)}</button>`;
+  $("#tabs").innerHTML=drk
+    ?`<span class="grp">${esc(x.soft)}</span>${R.filter(q=>q.cat==="soft").map(chip).join("")}<span class="grp alc">18+ · ${esc(x.alc)}</span>${R.filter(q=>q.cat==="alc").map(chip).join("")}`
+    :R.filter(q=>q.cat==="food").map(chip).join("");
+  $("#gq").textContent=x.q;$("#gp").textContent=x.qp;$("#gy").textContent=x.yes;$("#gn").textContent=x.no;$("#gd").textContent=x.den;$("#gb").textContent=x.ok;
   const timeTxt=lang==="es"?r.time:r.time.replace("h de frío",lang==="ru"?"ч охлаждения":lang==="it"?"h di frigo":"h chilling").replace(" h "," h ");
   const servTxt=r.serv.replace("canelones",lang==="ru"?"канелонес":lang==="it"?"cannelloni":lang==="en"?"cannelloni":"canelones");
   $("#main").innerHTML=`
@@ -276,18 +441,33 @@ function render(){
     <section class="steps"><h3>${esc(u.steps)}</h3>
       <ol>${t.st.map(([h,p])=>`<li><b>${esc(h)}</b>${esc(p)}</li>`).join("")}</ol>
       <div class="tip"><strong>💡 ${esc(u.tip)}</strong>${esc(t.tip)}</div>
+      ${r.cat==="alc"?`<p class="resp">🔞 ${esc(x.resp)}</p>`:""}
     </section>
   </div>`;
   const cur_btn=document.querySelector(`[data-r="${cur}"]`);if(cur_btn)cur_btn.scrollIntoView({block:"nearest",inline:"nearest"});
 }
+function openGate(id){pending=id;$("#gate").classList.remove("deny");$("#gate").hidden=false;$("#gy").focus()}
+function closeGate(){$("#gate").hidden=true;pending=null}
+function go(id,scroll){
+  const r=R.find(q=>q.id===id);if(!r)return;
+  if(r.cat==="alc"&&!adult){openGate(id);return}
+  cur=id;history.replaceState(null,"","#"+cur);render();
+  if(scroll)$("nav.tabs").scrollIntoView({behavior:"smooth"});
+}
 document.addEventListener("click",e=>{
-  const l=e.target.closest("[data-l]"),rb=e.target.closest("[data-r]");
+  const l=e.target.closest("[data-l]"),rb=e.target.closest("[data-r]"),sb=e.target.closest("[data-s]");
   if(l){lang=l.dataset.l;try{localStorage.setItem("arg-lang",lang)}catch(x){}render()}
-  else if(rb){cur=rb.dataset.r;history.replaceState(null,"","#"+cur);render();$("nav.tabs").scrollIntoView({behavior:"smooth"})}
+  else if(rb)go(rb.dataset.r,true)
+  else if(sb)go(R.find(q=>sb.dataset.s==="food"?q.cat==="food":q.cat==="soft").id,false)
+  else if(e.target.id==="gy"){adult=true;try{localStorage.setItem("arg-18","1")}catch(x){}const p=pending;closeGate();go(p,true)}
+  else if(e.target.id==="gn"){$("#gate").classList.add("deny");$("#gb").focus()}
+  else if(e.target.id==="gb"||e.target.id==="gate"){closeGate()}
   else if(e.target.id==="reset"){document.querySelectorAll(".ing input").forEach(c=>c.checked=false)}
 });
-addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(R.some(r=>r.id===h)){cur=h;render()}});
-render();
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#gate").hidden)closeGate()});
+addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(h!==cur)go(h,false)});
+{const h=location.hash.slice(1),r0=R.find(q=>q.id===h);
+ if(r0&&r0.cat==="alc"&&!adult){cur=R.find(q=>q.cat==="soft").id;render();openGate(h)}else render()}
 }
 </script>
 </body>
