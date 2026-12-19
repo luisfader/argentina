@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Recetas de cocina argentina</title>
-<meta name="claude:search" content="Recetario de cocina argentina en cuatro idiomas: español rioplatense, ruso, italiano e inglés. Instrucciones paso a paso con cantidades y temperaturas para milanesas, papas fritas, puré, pastel de papa, canelones, tallarines con tuco y empanadas, y bebidas: mate, tereré, submarino, licuado, y tragos para mayores de 18 como fernet con coca, clericó y Gancia batido. Se elige el idioma y la receta, y se pueden tildar los ingredientes. Estilo celeste y blanco con un sol dorado.">
+<meta name="claude:search" content="Recetario de cocina argentina en cuatro idiomas: español rioplatense, ruso, italiano e inglés. Instrucciones paso a paso con cantidades y temperaturas para milanesas, papas fritas, puré, pastel de papa, canelones, tallarines con tuco y empanadas, y bebidas: mate, tereré, submarino, licuado, y tragos para mayores de 18 como fernet con coca, clericó y Gancia batido. Incluye una guía en ruso de los géneros musicales argentinos (musica.html). Se elige el idioma y la receta, y se pueden tildar los ingredientes. Estilo celeste y blanco con un sol dorado.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito+Sans:opsz,wght@6..12,400;6..12,700;6..12,800&display=swap" rel="stylesheet">
 <style>
@@ -82,6 +82,8 @@ nav button[aria-current=true]{background:var(--gold);border-color:var(--gold);co
 <style>
 .secs{display:flex;gap:8px;padding:12px max(5vw,16px) 0;max-width:1240px;margin:0 auto}
 .secs button{flex:1 1 0;max-width:240px;min-height:48px;border-radius:14px;border:2px solid var(--line);background:var(--bg);font-weight:800;font-size:17px}
+.secs a{flex:1 1 0;max-width:240px;min-height:48px;border-radius:14px;border:2px solid var(--gold);background:var(--bg);color:var(--ink);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;text-decoration:none;text-align:center;padding:0 8px}
+.secs a:hover{background:var(--gold);color:#2a1a00}
 .secs button[aria-pressed=true]{background:var(--cel);border-color:var(--cel);color:light-dark(#0d2236,#fff)}
 .grp{flex:none;align-self:center;font-size:13px;font-weight:800;color:var(--mut);padding:0 2px 0 6px;white-space:nowrap}
 .grp.alc{color:light-dark(#a3261b,#ff9b8f);border-left:2px solid var(--line);padding-left:12px;margin-left:4px}
@@ -401,10 +403,10 @@ tip:"The sugar dissolves better if you stir it into the lemon juice first."}}
 ];
 R.forEach(r=>{if(!r.cat)r.cat="food"});
 const UX={
-es:{food:"Comidas",drinks:"Bebidas",soft:"Sin alcohol",alc:"Alcohólicas",q:"¿Tenés más de 18 años?",qp:"Esta sección tiene recetas de bebidas alcohólicas, solo para mayores de 18 años.",yes:"Sí, soy mayor de 18",no:"No",den:"Lo sentimos: esta sección es solo para mayores de 18 años. Te esperan las bebidas sin alcohol.",ok:"Volver",resp:"Bebé con moderación. Prohibida su venta a menores de 18 años. Si tomás, no manejes."},
-ru:{food:"Блюда",drinks:"Напитки",soft:"Безалкогольные",alc:"Алкогольные",q:"Вам уже исполнилось 18 лет?",qp:"В этом разделе рецепты алкогольных напитков — только для лиц старше 18 лет.",yes:"Да, мне больше 18",no:"Нет",den:"Извините, этот раздел только для лиц старше 18 лет. Попробуйте безалкогольные напитки.",ok:"Назад",resp:"Пейте умеренно. Не для лиц младше 18 лет. Выпили — не садитесь за руль."},
-it:{food:"Piatti",drinks:"Bevande",soft:"Analcoliche",alc:"Alcoliche",q:"Hai più di 18 anni?",qp:"Questa sezione contiene ricette di bevande alcoliche, riservate ai maggiori di 18 anni.",yes:"Sì, ho più di 18 anni",no:"No",den:"Ci dispiace: questa sezione è riservata ai maggiori di 18 anni. Ti aspettano le bevande analcoliche.",ok:"Torna indietro",resp:"Bevi responsabilmente. Vietato ai minori di 18 anni. Se bevi, non guidare."},
-en:{food:"Food",drinks:"Drinks",soft:"Non-alcoholic",alc:"Alcoholic",q:"Are you over 18?",qp:"This section has alcoholic drink recipes, for people over 18 only.",yes:"Yes, I'm over 18",no:"No",den:"Sorry: this section is for people over 18 only. Try the non-alcoholic drinks instead.",ok:"Go back",resp:"Drink responsibly. Not for anyone under 18. Don't drink and drive."}
+es:{food:"Comidas",drinks:"Bebidas",music:"Música",soft:"Sin alcohol",alc:"Alcohólicas",q:"¿Tenés más de 18 años?",qp:"Esta sección tiene recetas de bebidas alcohólicas, solo para mayores de 18 años.",yes:"Sí, soy mayor de 18",no:"No",den:"Lo sentimos: esta sección es solo para mayores de 18 años. Te esperan las bebidas sin alcohol.",ok:"Volver",resp:"Bebé con moderación. Prohibida su venta a menores de 18 años. Si tomás, no manejes."},
+ru:{food:"Блюда",drinks:"Напитки",music:"Музыка",soft:"Безалкогольные",alc:"Алкогольные",q:"Вам уже исполнилось 18 лет?",qp:"В этом разделе рецепты алкогольных напитков — только для лиц старше 18 лет.",yes:"Да, мне больше 18",no:"Нет",den:"Извините, этот раздел только для лиц старше 18 лет. Попробуйте безалкогольные напитки.",ok:"Назад",resp:"Пейте умеренно. Не для лиц младше 18 лет. Выпили — не садитесь за руль."},
+it:{food:"Piatti",drinks:"Bevande",music:"Musica",soft:"Analcoliche",alc:"Alcoliche",q:"Hai più di 18 anni?",qp:"Questa sezione contiene ricette di bevande alcoliche, riservate ai maggiori di 18 anni.",yes:"Sì, ho più di 18 anni",no:"No",den:"Ci dispiace: questa sezione è riservata ai maggiori di 18 anni. Ti aspettano le bevande analcoliche.",ok:"Torna indietro",resp:"Bevi responsabilmente. Vietato ai minori di 18 anni. Se bevi, non guidare."},
+en:{food:"Food",drinks:"Drinks",music:"Music",soft:"Non-alcoholic",alc:"Alcoholic",q:"Are you over 18?",qp:"This section has alcoholic drink recipes, for people over 18 only.",yes:"Yes, I'm over 18",no:"No",den:"Sorry: this section is for people over 18 only. Try the non-alcoholic drinks instead.",ok:"Go back",resp:"Drink responsibly. Not for anyone under 18. Don't drink and drive."}
 };
 let adult=false;try{adult=localStorage.getItem("arg-18")==="1"}catch(e){}
 let pending=null;
@@ -423,7 +425,7 @@ function render(){
   $("#langs").innerHTML=LN.map(([k,l])=>`<button data-l="${k}" aria-pressed="${k===lang}">${l}</button>`).join("");
   const x=UX[lang],r=R.find(q=>q.id===cur),t=r[lang],drk=r.cat!=="food";
   const chip=q=>`<button data-r="${q.id}" aria-current="${q.id===cur}">${q.cat==="alc"&&!adult?"🔒 ":""}${esc(q[lang].n.split(" (")[0])}</button>`;
-  $("#secs").innerHTML=`<button data-s="food" aria-pressed="${!drk}">🍽 ${esc(x.food)}</button><button data-s="drinks" aria-pressed="${drk}">🥤 ${esc(x.drinks)}</button>`;
+  $("#secs").innerHTML=`<button data-s="food" aria-pressed="${!drk}">🍽 ${esc(x.food)}</button><button data-s="drinks" aria-pressed="${drk}">🥤 ${esc(x.drinks)}</button><a href="musica.html" title="Гид по музыкальным жанрам Аргентины (на русском)">🎵 ${esc(x.music)}</a>`;
   $("#tabs").innerHTML=drk
     ?`<span class="grp">${esc(x.soft)}</span>${R.filter(q=>q.cat==="soft").map(chip).join("")}<span class="grp alc">18+ · ${esc(x.alc)}</span>${R.filter(q=>q.cat==="alc").map(chip).join("")}`
     :R.filter(q=>q.cat==="food").map(chip).join("");
